@@ -28,8 +28,18 @@ function serveStaticStartPage() {
 
 // https://vite.dev/config/
 export default defineConfig({
-    base: "./",
+    base: "https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/",
   plugins: [serveStaticStartPage(), react(), viteCompression()],
+  build: {
+    // 固定文件名：让 jsDelivr 上的 URL 永远存在（避免哈希变化导致 404）
+    rollupOptions: {
+      output: {
+        entryFileNames: 'assets/app.js',
+        chunkFileNames: 'assets/[name].js',
+        assetFileNames: 'assets/[name].[ext]'
+      }
+    }
+  },
   server: {
     proxy: {
       '/sanity-cdn': {

@@ -238,7 +238,7 @@ const AboutRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
             {!isWarmup && (
                 <PositionalAudio
                     ref={audioRef}
-                    url="./sounds/szumwiatru.mp3"
+                    url="https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/sounds/szumwiatru.mp3"
                     distanceModel="exponential"
                     refDistance={AUDIO_SETTINGS.distance}
                     rolloffFactor={AUDIO_SETTINGS.rolloff}
