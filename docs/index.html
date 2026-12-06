@@ -1,185 +1,80 @@
 <!doctype html>
 <html lang="zh-CN">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#fafafa" />
-  <link rel="preload" as="image" href="/portfolio-3d/textures/paper-texture.webp" type="image/webp" fetchpriority="high" crossorigin="anonymous" />
-  <link rel="icon" type="image/png" href="/portfolio-3d/favico.png" />
-  <link rel="apple-touch-icon" href="/portfolio-3d/favico.png" />
-
-  <title>0x101008 — 手绘三维作品集</title>
-  <meta name="description" content="一条手绘的 3D 走廊：四扇门通向关于、作品、在工作与联系四个房间。WebGL 纸面、撕纸转场、手写字体。" />
-  <meta name="author" content="0x101008" />
-  <link rel="canonical" href="https://0x101008.github.io/portfolio-3d/" />
-
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="0x101008" />
-  <meta property="og:title" content="0x101008 — 手绘三维作品集" />
-  <meta property="og:description" content="一条手绘的 3D 走廊：四扇门通向关于、作品、在工作与联系四个房间。" />
-  <meta property="og:url" content="https://0x101008.github.io/portfolio-3d/" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="0x101008 — 手绘三维作品集" />
-  <meta name="twitter:description" content="一条手绘的 3D 走廊：四扇门通向关于、作品、在工作与联系四个房间。" />
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "0x101008",
-    "url": "https://github.com/0x101008",
-    "jobTitle": "自建服务与 AI 应用",
-    "sameAs": ["https://github.com/0x101008"]
-  }
-  </script>
-  <!-- 预加载层只是视觉层：绝不能挡住 3D 画布的点击 -->
-  <style>
-    .preloader, .preloader__half, .preloader__word, .preloader__percentage, .preloader__ring {
-      pointer-events: none !important;
-    }
-  </style>
-  <link rel="stylesheet" crossorigin href="./assets/index.css">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>0x101008 — 手绘走廊</title>
+<meta name="description" content="一条手绘的三维走廊：四扇门通向关于、作品、在做与联系。" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23fafafa'/><path d='M6 26 L6 8 L16 6 L26 8 L26 26 Z' fill='none' stroke='%231a1a1a' stroke-width='2'/></svg>" />
+<style>
+  :root{--ink:#1a1a1a;--paper:#fafafa}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);
+    font-family:-apple-system,"PingFang SC","Noto Sans SC",system-ui,sans-serif;overflow:hidden}
+  canvas{display:block;width:100vw;height:100vh;cursor:crosshair}
+  .hud{position:fixed;left:28px;top:24px;pointer-events:none}
+  .hud h1{margin:0;font-size:15px;letter-spacing:.22em;font-weight:600}
+  .hud p{margin:6px 0 0;font-size:12px;opacity:.55;letter-spacing:.08em}
+  .hint{position:fixed;left:28px;bottom:22px;font-size:12px;opacity:.5;letter-spacing:.06em}
+  .links{position:fixed;right:26px;bottom:22px;font-size:12px;text-align:right;line-height:1.9}
+  .links a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(26,26,26,.35)}
+  .panel{position:fixed;inset:0;background:rgba(250,250,250,.97);opacity:0;pointer-events:none;
+    transition:opacity .45s ease;display:flex;align-items:center;justify-content:center;padding:8vw}
+  .panel.on{opacity:1;pointer-events:auto}
+  .panel__inner{max-width:640px;width:100%}
+  .panel h2{margin:0 0 18px;font-size:clamp(26px,4vw,42px);letter-spacing:.02em}
+  .panel p{font-size:15px;line-height:1.9;opacity:.8;margin:0 0 14px}
+  .panel a{color:var(--ink)}
+  .panel .close{margin-top:22px;border:1px solid var(--ink);background:none;color:var(--ink);
+    padding:10px 18px;font-size:13px;cursor:pointer;letter-spacing:.08em;border-radius:2px}
+  .panel .close:hover{background:var(--ink);color:var(--paper)}
+  .err{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:10vw;font-size:14px;line-height:1.8}
+  @media (max-width:640px){.links{display:none}.hud h1{font-size:13px}}
+</style>
 </head>
-
 <body>
-  <noscript>
-    <p style="font:16px/1.7 system-ui;padding:2rem;max-width:42rem;margin:auto">
-      这是一条手绘的三维走廊，需要开启 JavaScript 才能进入。<br />
-      也可以直接看项目：<a href="https://github.com/0x101008">github.com/0x101008</a>
-    </p>
-  </noscript>
-  <div id="root"></div>
-  <!-- 兜底：3D 起不来时至少给人看得懂的提示，而不是一片白 -->
-  <div id="boot-screen">
-    <div class="boot-inner">
-      <div class="boot-kicker">0x101008 · 手绘三维作品集</div>
-      <h1 class="boot-title">一条手绘的走廊</h1>
-      <p class="boot-sub">四扇门通向：关于我 / 做过的项目 / 正在做的事 / 联系<br />3D 走廊单独下载（约 1.4MB），想先看内容的话，下面四个链接就是全部项目</p>
-      <ul class="boot-links">
-        <li><a href="https://github.com/0x101008/multiverse">Multiverse · 多元宇宙</a></li>
-        <li><a href="https://github.com/0x101008/she-life">She Life · 她没有完整的一生</a></li>
-        <li><a href="https://github.com/0x101008/sticker">Sticker · 时光信笺</a></li>
-        <li><a href="https://github.com/0x101008/portfolio-3d">GitHub 仓库 / 源码</a></li>
-        <li><a href="https://0x101008.github.io/portfolio/">2D 手绘版（不用等 3D，秒开）</a></li>
-      </ul>
-      <pre id="boot-diag" style="display:none;margin:16px 0 0;padding:12px;background:#f2efe9;border:1px solid #ddd6c8;font:12px/1.7 ui-monospace,Menlo,monospace;white-space:pre-wrap;max-height:34vh;overflow:auto"></pre>
-      <button id="boot-enter" style="margin:0 0 18px;padding:12px 22px;border:1px solid #1a1a1a;background:#1a1a1a;color:#fafafa;font:15px/1 ui-sans-serif;border-radius:2px;cursor:pointer">进入 3D 走廊</button>
-      <pre id="boot-diag" style="display:none;margin:0 0 16px;padding:12px;background:#f2efe9;border:1px solid #ddd6c8;font:12px/1.7 ui-monospace,Menlo,monospace;white-space:pre-wrap;max-height:30vh;overflow:auto"></pre>
-      <div class="boot-hint" id="boot-hint">点上面按钮进入 3D 走廊（不点也不影响看项目）</div>
-    </div>
-  </div>
-  <style>
-    #boot-screen{position:fixed;inset:0;z-index:9998;background:#fafafa;color:#1a1a1a;
-      font:16px/1.8 ui-sans-serif,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
-      display:flex;align-items:center;justify-content:center;padding:6vw;
-      transition:opacity .5s ease}
-    #boot-screen.gone{opacity:0;pointer-events:none}
-    .boot-inner{max-width:38rem}
-    .boot-kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#8a8a8a;margin-bottom:14px}
-    .boot-title{font-size:clamp(28px,5vw,44px);line-height:1.25;margin:0 0 14px;font-weight:600}
-    .boot-sub{margin:0 0 22px;color:#555}
-    .boot-links{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px}
-    .boot-links a{color:#1a1a1a;text-decoration:none;border-bottom:1px solid #d8d3c9;padding-bottom:2px}
-    .boot-links a:hover{border-bottom-color:#1a1a1a}
-    .boot-hint{font-size:13px;color:#8a8a8a}
-  </style>
-  <script>
-    (function () {
-      var screen = document.getElementById('boot-screen');
-      var hint = document.getElementById('boot-hint');
-      var t0 = Date.now();
-      var loading = false;
-      function load3d() {
-        if (loading) return; loading = true;
-        hint.textContent = '正在载入 3D 走廊…（约 1.4MB，这条线路要 20–40 秒）';
-        var s1 = document.createElement('script');
-        s1.type = 'module'; s1.src = './assets/app.js';
-        s1.onerror = function () { hint.textContent = '主程序加载失败，按 F12 看控制台'; loading = false; };
-        document.body.appendChild(s1);
-      }
-      /* boot-diag-js */
-      var diagEl = document.getElementById('boot-diag');
-      var diagLines = [];
-      function diag(line) {
-        diagLines.push(line);
-        if (diagEl) { diagEl.style.display = 'block'; diagEl.textContent = diagLines.join('\n'); }
-      }
-      (function () {
-        try {
-          var c = document.createElement('canvas');
-          var gl2 = c.getContext('webgl2');
-          var gl1 = gl2 ? null : c.getContext('webgl');
-          var gl = gl2 || gl1, renderer = 'n/a';
-          if (gl) {
-            var ext = gl.getExtension('WEBGL_debug_renderer_info');
-            renderer = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
-          }
-          diag('WebGL2: ' + (gl2 ? '支持' : '不支持') + ' | WebGL1: ' + (gl1 ? '支持' : (gl2 ? 'n/a' : '不支持')) + ' | 渲染器: ' + renderer);
-        } catch (e) { diag('WebGL 检测失败: ' + e.message); }
-      })();
-      window.addEventListener('error', function (e) { if (e && e.message) diag('页面错误: ' + e.message); });
-      /* blank-render watch */
-      var watchCanvas = setInterval(function () {
-        if (!document.querySelector('canvas')) return;
-        clearInterval(watchCanvas);
-        setTimeout(function () {
-          deepCheck();
-          var t = document.body.innerText || '';
-          if (!/EXPLORER|Click a door|ACHIEVEMENTS/i.test(t)) {
-            diag('canvas created but nothing rendered in 12s (3D render failed)');
-            diag('2D fallback: https://0x101008.github.io/portfolio/');
-            dumpResources('12s');
-          }
-        }, 12000);
-      }, 500);
-      /* deep diagnostic */
-      function dumpResources(tag) {
-        try {
-          var rs = performance.getEntriesByType('resource') || [];
-          var bad = rs.filter(function (r) { return r.transferSize === 0 && r.duration > 1500; });
-          var slow = rs.filter(function (r) { return r.duration > 5000; });
-          diag(tag + ' 资源: ' + rs.length + ' 个, 0字节/慢(' + bad.length + '), >5s(' + slow.length + ')');
-          bad.slice(0, 5).forEach(function (r) { diag('  未加载: ' + r.name.split('/').pop() + ' dur=' + Math.round(r.duration) + 'ms'); });
-          slow.slice(0, 5).forEach(function (r) { diag('  慢: ' + r.name.split('/').pop() + ' ' + Math.round(r.duration) + 'ms'); });
-        } catch (e) { diag('资源统计失败: ' + e.message); }
-      }
-      function deepCheck() {
-        diag('UA: ' + navigator.userAgent.slice(0, 90));
-        var hasCanvas = !!document.querySelector('canvas');
-        diag('canvas: ' + (hasCanvas ? '存在' : '不存在'));
-        dumpResources('20s');
-        if (!hasCanvas) {
-          fetch('./assets/app.js', { method: 'HEAD' }).then(function (r) {
-            diag('app.js HEAD: ' + r.status + ' ' + (r.headers.get('content-length') || '?'));
-          }).catch(function (e) { diag('app.js 取不到: ' + e.message); });
-          diag('结论：主程序没跑起来（脚本未执行）');
-        } else {
-          diag('结论：画布在，但 3D 没渲染内容');
-        }
-      }
-      var btn = document.getElementById('boot-enter');
-      if (btn) btn.addEventListener('click', function () { btn.disabled = true; btn.style.opacity = '.45'; btn.textContent = '正在载入…'; load3d(); });
-      var watch = setInterval(function () {
-        var canvas = document.querySelector('canvas');
-        if (canvas) {
-          clearInterval(watch);
-          screen.classList.add('gone');
-          setTimeout(function () { screen.style.display = 'none'; }, 600);
-          return;
-        }
-        var s = Math.round((Date.now() - t0) / 1000);
-        hint.textContent = '点上面按钮进入 3D 走廊（不点也不影响看项目） 已等 ' + s + ' 秒'
-          + (s > 20 ? '（这条线路拉 GitHub Pages 很慢，不是页面坏了）' : '');
-      }, 1000);
-      // 主程序加载失败时给出明确提示
-      window.addEventListener('error', function (e) {
-        if (e && e.target && e.target.tagName === 'SCRIPT') {
-          hint.textContent = '主程序加载失败：' + (e.target.src || '') + '（按 F12 看控制台）';
-        }
-      }, true);
-    })();
-  </script>
-</body>
+<canvas id="c"></canvas>
+<div class="hud"><h1>0x101008</h1><p>手绘走廊 · 点门进入</p></div>
+<div class="hint">鼠标移动看四周 · 点门进入房间</div>
+<div class="links">
+  <a href="https://github.com/0x101008">GitHub</a><br>
+  <a href="https://0x101008.github.io/portfolio/">2D 手绘版</a>
+</div>
 
+<section class="panel" id="p-about" data-title="关于">
+  <div class="panel__inner">
+    <h2>关于</h2>
+    <p>我是 0x101008：写前端、跑一台家里的服务器，喜欢把纸和铅笔的感觉搬进浏览器。</p>
+    <p>这台走廊里没有花哨的引擎——只有一段片元着色器在算光线、一张纸的噪点，和四条门。</p>
+    <button class="close">回到走廊</button>
+  </div>
+</section>
+<section class="panel" id="p-work" data-title="作品">
+  <div class="panel__inner">
+    <h2>作品</h2>
+    <p><b>Multiverse · 多元宇宙</b> — 输入两个生日，现场写出一个平行宇宙的故事。<a href="https://0x101008.github.io/multiverse/">打开</a></p>
+    <p><b>She Life · 她没有完整的一生</b> — 只有 1,000,000 tokens 的纯文字聊天页。<a href="https://0x101008.github.io/she-life/">打开</a></p>
+    <p><b>Sticker · 时光信笺</b> — 一次性纸条，阅后即焚（PHP）。<a href="https://0x101008.github.io/sticker/">介绍</a></p>
+    <p><b>家庭云</b> — PVE + 存档 + 门户，跑在家里那台机器上。</p>
+    <button class="close">回到走廊</button>
+  </div>
+</section>
+<section class="panel" id="p-doing" data-title="在做">
+  <div class="panel__inner">
+    <h2>在做</h2>
+    <p>把家里的服务收进一个门户；给每个项目写能跑起来的说明；把 AI 塞进自己的机器而不是别人的云。</p>
+    <button class="close">回到走廊</button>
+  </div>
+</section>
+<section class="panel" id="p-contact" data-title="联系">
+  <div class="panel__inner">
+    <h2>联系</h2>
+    <p>GitHub：<a href="https://github.com/0x101008">@0x101008</a></p>
+    <p>作品集：<a href="https://0x101008.github.io/portfolio/">2D 手绘版</a></p>
+    <button class="close">回到走廊</button>
+  </div>
+</section>
+<div class="err" id="err"></div>
+<script type="module" src="./corridor.js"></script>
+</body>
 </html>

@@ -1,42 +1,21 @@
-# 0x101008 · 手绘三维作品集
+# 手绘走廊 · portfolio-3d
 
-一条手绘的 3D 走廊：四扇门通向四个房间（关于 / 作品 / 在工作 / 联系），纸撕转场、漂浮显示器、成就与声音面板。
+一条手绘的三维走廊，四扇门通向关于 / 在做 / 作品 / 联系。
+
+- **没有任何引擎依赖**：一个 WebGL2 片元着色器做光线求交，一个 8.7KB 的 `corridor.js` 负责相机、点击命中与面板。
+- 门的位置只有一处定义（`DOOR_Z`），着色器与点击命中都从它生成——不会再出现"看得见点不到"。
+- 纸纹、铅笔排线、暗角全部在着色器里算，没有贴图请求。
+- 渲染不出来时页面会自己说明原因（WebGL2 缺失 / 着色器编译失败）。
 
 线上：<https://0x101008.github.io/portfolio-3d/>
 
-## 技术
+## 为什么重写
 
-- Vite + React 19 + `@react-three/fiber` + `three r182` + GSAP
-- 全部素材（纸纹、木地板、铅笔线、门、相框、显示器贴图）**由脚本程序化生成**，见 `scripts/gen-assets.py`
-- 字体：Cabin Sketch / Fredericka the Great / Rubik Scribble（SIL OFL，随仓库附 `fonts/`）
+上一版用 `@react-three/fiber` + 原作者的 221 个手绘素材；字体格式不兼容导致 `<Suspense>` 永久挂起（draw calls = 0，页面纯白却无报错）。判断"白屏"的唯一可靠方式是数 WebGL draw calls 与看像素分布，而不是看 canvas 是否存在。
 
-## 来源与致谢
-
-引擎骨架来自开源项目 [ITomPoland/portfolio-itom](https://github.com/ITomPoland/portfolio-itom)（MIT，作者 Tomasz "ITom" Szmajda）。
-本仓库做了这些替换与改造：
-
-- 内容层：Sanity CMS → 本地静态数据（`src/components/canvas/rooms/Studio/contentData.js`）
-- 素材层：原作者的手绘贴图与第三方音效 **全部移除**，改为程序化生成的纸笔风格素材
-- 移除 PostHog 埋点；标题/描述/无障碍文案/联系链接改成本站自己的
-- 部署：GitHub Pages（`main` 分支 `/docs` 目录）
-
-## 本地开发
+## 本地
 
 ```bash
-npm ci
-npm run dev            # http://localhost:5173/portfolio-3d/
-npm run build          # 输出到 docs/
+python3 -m http.server 8000
+# 打开 http://localhost:8000/
 ```
-
-## 许可
-
-- 本站内容与自产素材：MIT
-- 引擎代码：MIT（见 `LICENSE`，保留原作者版权声明）
-- 字体：SIL Open Font License
-
-## 生成素材
-
-```bash
-python3 scripts/gen-assets.py     # 需要 Pillow；会重写 public/textures/**
-```
-
