@@ -293,8 +293,9 @@ export const PRELOAD_ALL = [
 
 // Textures loaded via useLoader(TextureLoader) - about, studio
 export const PRELOAD_LOADER = [
-    ...ABOUT_TEXTURES,
-    ...STUDIO_TEXTURES,
+    // 原来这里把「关于房间 100 个气球 + 工作室显示器」全部在首屏预加载，
+    // 国内走 GitHub Pages 时 173 个贴图能把预加载卡到十几秒（页面一片空白）。
+    // 现在改为空：各房间进入时用 useTexture 自行按需加载。
 ];
 
 /**
