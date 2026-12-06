@@ -70,10 +70,24 @@
       window.addEventListener('error', function (e) {
         if (e && e.target && e.target.tagName === 'SCRIPT') fail('主程序 script 加载失败（' + (e.target.src || '') + '）');
       }, true);
-      // 20 秒还没有 canvas，就认定起不来
-      setTimeout(function () {
-        if (!document.querySelector('canvas')) fail('20 秒内没有渲染出 3D 画布');
+      // 20 秒还没有 canvas：先给提示（不清屏），一旦画布出现就自动撤掉
+      var timer = setTimeout(function () {
+        if (!document.querySelector('canvas')) {
+          var el = document.getElementById('boot-fallback');
+          if (el) { el.style.display = 'block';
+            el.innerHTML = '<h1 style="font:600 22px/1.5 ui-sans-serif,system-ui;margin:0 0 10px">还在加载，请再等一会</h1>'
+              + '<p style="margin:0 0 8px">这条线路拉 GitHub Pages 很慢（我实测主包要 40 秒以上），不是页面坏了。</p>'
+              + '<p style="margin:0;color:#777">项目在 <a href="https://github.com/0x101008" style="color:#1a1a1a">github.com/0x101008</a>；想秒开我可以给你放一份镜像。</p>';
+          }
+        }
       }, 20000);
+      var watch = setInterval(function () {
+        if (document.querySelector('canvas')) {
+          var el = document.getElementById('boot-fallback');
+          if (el) el.style.display = 'none';
+          clearTimeout(timer); clearInterval(watch);
+        }
+      }, 500);
     })();
   </script>
 </body>
