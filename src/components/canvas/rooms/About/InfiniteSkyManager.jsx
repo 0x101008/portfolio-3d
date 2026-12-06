@@ -132,7 +132,7 @@ const AwardButton = ({ onClick, texture, paintedTexture, width, height, position
                 color="#1a1a1a"
                 anchorX="center"
                 anchorY="middle"
-                font="./fonts/CabinSketch-Bold.ttf"
+                font="./fonts/CabinSketch-Bold.sub.ttf"
             >
                 VIEW
             </Text>
@@ -350,7 +350,7 @@ const IntroMilestone = ({ z, scrollProgressRef }) => {
                 color="#1a1a1a"
                 anchorX="center"
                 anchorY="middle"
-                font="./fonts/RubikScribble-Regular.ttf"
+                font="./fonts/RubikScribble-Regular.sub.ttf"
             >
                 TOMASZ SZMAJDA
             </Text>
@@ -363,7 +363,7 @@ const IntroMilestone = ({ z, scrollProgressRef }) => {
                 color="#4a4a4a"
                 anchorX="center"
                 anchorY="middle"
-                font="./fonts/CabinSketch-Regular.ttf"
+                font="./fonts/CabinSketch-Regular.sub.ttf"
             >
                 (ITOM)
             </Text>
@@ -387,7 +387,7 @@ const IntroMilestone = ({ z, scrollProgressRef }) => {
                 color="#555555"
                 anchorX="center"
                 anchorY="middle"
-                font="./fonts/CabinSketch-Regular.ttf"
+                font="./fonts/CabinSketch-Regular.sub.ttf"
                 fontStyle="italic"
             >
                 "Crafting digital experiences
@@ -401,7 +401,7 @@ const IntroMilestone = ({ z, scrollProgressRef }) => {
                 color="#555555"
                 anchorX="center"
                 anchorY="middle"
-                font="./fonts/CabinSketch-Regular.ttf"
+                font="./fonts/CabinSketch-Regular.sub.ttf"
                 fontStyle="italic"
             >
                 that push creative boundaries"
@@ -622,7 +622,7 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                 color="#1a1a1a"
                 anchorX="center"
                 anchorY="middle"
-                font="./fonts/RubikScribble-Regular.ttf"
+                font="./fonts/RubikScribble-Regular.sub.ttf"
             >
                 AWARDS
             </Text>
@@ -671,7 +671,7 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                     color="#1a1a1a"
                     anchorX="center"
                     anchorY="middle"
-                    font="./fonts/CabinSketch-Bold.ttf"
+                    font="./fonts/CabinSketch-Bold.sub.ttf"
                 >
                     SOTD
                 </Text>
@@ -682,7 +682,7 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                     color="#1a1a1a"
                     anchorX="center"
                     anchorY="middle"
-                    font="./fonts/CabinSketch-Bold.ttf"
+                    font="./fonts/CabinSketch-Bold.sub.ttf"
                 >
                     {awardsData.sotd.items.length}
                 </Text>
@@ -732,7 +732,7 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                     color="#1a1a1a"
                     anchorX="center"
                     anchorY="middle"
-                    font="./fonts/CabinSketch-Bold.ttf"
+                    font="./fonts/CabinSketch-Bold.sub.ttf"
                 >
                     SOTM
                 </Text>
@@ -743,7 +743,7 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                     color="#1a1a1a"
                     anchorX="center"
                     anchorY="middle"
-                    font="./fonts/CabinSketch-Bold.ttf"
+                    font="./fonts/CabinSketch-Bold.sub.ttf"
                 >
                     {awardsData.sotm.items.length}
                 </Text>
@@ -792,7 +792,7 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                     color="#1a1a1a"
                     anchorX="center"
                     anchorY="middle"
-                    font="./fonts/CabinSketch-Bold.ttf"
+                    font="./fonts/CabinSketch-Bold.sub.ttf"
                 >
                     OTHER
                 </Text>
@@ -803,7 +803,7 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                     color="#1a1a1a"
                     anchorX="center"
                     anchorY="middle"
-                    font="./fonts/CabinSketch-Bold.ttf"
+                    font="./fonts/CabinSketch-Bold.sub.ttf"
                 >
                     {awardsData.other.items.length}
                 </Text>
@@ -901,7 +901,7 @@ const JourneyMilestone = ({ z, scrollProgressRef }) => {
                 color="#1a1a1a"
                 anchorX="center"
                 anchorY="middle"
-                font="./fonts/RubikScribble-Regular.ttf"
+                font="./fonts/RubikScribble-Regular.sub.ttf"
             >
                 JOURNEY
             </Text>
@@ -913,7 +913,7 @@ const JourneyMilestone = ({ z, scrollProgressRef }) => {
                 color="#555555"
                 anchorX="center"
                 anchorY="middle"
-                font="./fonts/CabinSketch-Regular.ttf"
+                font="./fonts/CabinSketch-Regular.sub.ttf"
             >
                 My path so far...
             </Text>
@@ -935,7 +935,7 @@ const JourneyMilestone = ({ z, scrollProgressRef }) => {
                     color="#1a1a1a"
                     anchorX="center"
                     anchorY="middle"
-                    font="./fonts/CabinSketch-Bold.ttf"
+                    font="./fonts/CabinSketch-Bold.sub.ttf"
                 >
                     2025-NOW
                 </Text>
@@ -958,7 +958,7 @@ const JourneyMilestone = ({ z, scrollProgressRef }) => {
                     color="#1a1a1a"
                     anchorX="center"
                     anchorY="middle"
-                    font="./fonts/CabinSketch-Bold.ttf"
+                    font="./fonts/CabinSketch-Bold.sub.ttf"
                 >
                     2023-NOW
                 </Text>
@@ -1308,7 +1308,7 @@ const SkillBalloon = ({ config, revealFactorRef, spreadFactorRef, timeRef }) => 
                         color="#1a1a1a"
                         anchorX="center"
                         anchorY="middle"
-                        font="./fonts/RubikScribble-Regular.ttf"
+                        font="./fonts/RubikScribble-Regular.sub.ttf"
                         fillOpacity={0}
                         outlineWidth={0.02}
                         outlineColor="#fff"
@@ -1397,7 +1397,7 @@ const SkillsMilestone = ({ z, scrollProgressRef }) => {
                 color="#1a1a1a"
                 anchorX="center"
                 anchorY="middle"
-                font="./fonts/RubikScribble-Regular.ttf"
+                font="./fonts/RubikScribble-Regular.sub.ttf"
             >
                 SKILLS
             </Text>
@@ -1409,7 +1409,7 @@ const SkillsMilestone = ({ z, scrollProgressRef }) => {
                 color="#555555"
                 anchorX="center"
                 anchorY="middle"
-                font="./fonts/CabinSketch-Regular.ttf"
+                font="./fonts/CabinSketch-Regular.sub.ttf"
             >
                 Technologies I love working with
             </Text>
