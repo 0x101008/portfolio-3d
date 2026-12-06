@@ -9,7 +9,12 @@ import { useScene } from '../context/SceneContext';
  * browser back/forward buttons for seamless navigation.
  */
 
-const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+// 站点根路径：从当前地址推，而不是用 BASE_URL —— 后者在「HTML 在 Pages、资源走 CDN」
+// 的混合部署里是绝对 CDN 地址，写进 history.replaceState 会抛 SecurityError。
+const BASE = (() => {
+    const dir = location.pathname.replace(/[^/]*$/, '').replace(/\/$/, '');
+    return dir;
+})();
 
 const ROOM_META = {
     null: {
@@ -96,9 +101,9 @@ export function useDocumentMeta() {
         if (!isHandlingPopState.current && lastPushedRoom.current !== currentRoom) {
             // Use replaceState for the very first load, pushState for subsequent navigations
             if (lastPushedRoom.current === undefined) {
-                window.history.replaceState({ room: currentRoom }, '', meta.path);
+                window.try { history.replaceState({ room: currentRoom }, '', meta.path); } catch (e) { /* 忽略跨源/沙箱限制 */ }
             } else {
-                window.history.pushState({ room: currentRoom }, '', meta.path);
+                window.try { history.pushState({ room: currentRoom }, '', meta.path); } catch (e) { /* 同上 */ }
             }
             lastPushedRoom.current = currentRoom;
         }
