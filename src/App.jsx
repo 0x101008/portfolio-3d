@@ -70,7 +70,7 @@ if (isLowEnd) {
   filteredLoader.forEach(path => useLoader.preload(TextureLoader, path));
 }
 
-const FONT_URL = './fonts/inter-400.woff2'; // 本地字体：原来指向 fonts.gstatic.com，国内会一直等
+const FONT_URL = './fonts/inter-400.ttf'; // 本地字体：原来指向 fonts.gstatic.com，国内会一直等
 
 // Helper component to handle global audio enable on interaction
 const GlobalAudioEnabler = () => {

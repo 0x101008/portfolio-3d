@@ -9,7 +9,7 @@ import { useAchievements } from '../../../context/AchievementsContext';
 import { isTouchDevice } from '../../../utils/deviceDetect';
 
 // Use same font as App.jsx preload (Inter) - works reliably
-const FONT_URL = './fonts/inter-400.woff2'; // 本地字体：原来指向 fonts.gstatic.com，国内会一直等
+const FONT_URL = './fonts/inter-400.ttf'; // 本地字体：原来指向 fonts.gstatic.com，国内会一直等
 
 
 
