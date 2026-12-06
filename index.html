@@ -54,14 +54,14 @@
     <div class="boot-inner">
       <div class="boot-kicker">0x101008 · 手绘三维作品集</div>
       <h1 class="boot-title">一条手绘的走廊</h1>
-      <p class="boot-sub">四扇门通向：关于我 / 做过的项目 / 正在做的事 / 联系<br />3D 场景正在载入（这条线路拉 GitHub Pages 较慢，通常 20–50 秒）</p>
+      <p class="boot-sub">四扇门通向：关于我 / 做过的项目 / 正在做的事 / 联系<br />3D 走廊单独下载（约 1.4MB），想先看内容的话，下面四个链接就是全部项目</p>
       <ul class="boot-links">
         <li><a href="https://github.com/0x101008/multiverse">Multiverse · 多元宇宙</a></li>
         <li><a href="https://github.com/0x101008/she-life">She Life · 她没有完整的一生</a></li>
         <li><a href="https://github.com/0x101008/sticker">Sticker · 时光信笺</a></li>
         <li><a href="https://github.com/0x101008/portfolio-3d">GitHub 仓库 / 源码</a></li>
       </ul>
-      <div class="boot-hint" id="boot-hint">正在载入 3D 走廊…</div>
+      <div class="boot-hint" id="boot-hint">点上面按钮进入 3D 走廊（不点也不影响看项目）</div>
     </div>
   </div>
   <style>
@@ -93,7 +93,7 @@
           return;
         }
         var s = Math.round((Date.now() - t0) / 1000);
-        hint.textContent = '正在载入 3D 走廊… 已等 ' + s + ' 秒'
+        hint.textContent = '点上面按钮进入 3D 走廊（不点也不影响看项目） 已等 ' + s + ' 秒'
           + (s > 20 ? '（这条线路拉 GitHub Pages 很慢，不是页面坏了）' : '');
       }, 1000);
       // 主程序加载失败时给出明确提示
