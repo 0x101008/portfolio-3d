@@ -71,6 +71,8 @@
       <pre id="boot-diag" style="display:none;margin:0 0 16px;padding:12px;background:#f2efe9;border:1px solid #ddd6c8;font:12px/1.7 ui-monospace,Menlo,monospace;white-space:pre-wrap;max-height:30vh;overflow:auto"></pre>
       <button id="boot-enter" style="margin:0 0 18px;padding:12px 22px;border:1px solid #1a1a1a;background:#1a1a1a;color:#fafafa;font:15px/1 ui-sans-serif;border-radius:2px;cursor:pointer">进入 3D 走廊</button>
       <pre id="boot-diag" style="display:none;margin:0 0 16px;padding:12px;background:#f2efe9;border:1px solid #ddd6c8;font:12px/1.7 ui-monospace,Menlo,monospace;white-space:pre-wrap;max-height:30vh;overflow:auto"></pre>
+      <button id="boot-enter" style="margin:0 0 18px;padding:12px 22px;border:1px solid #1a1a1a;background:#1a1a1a;color:#fafafa;font:15px/1 ui-sans-serif;border-radius:2px;cursor:pointer">进入 3D 走廊</button>
+      <pre id="boot-diag" style="display:none;margin:0 0 16px;padding:12px;background:#f2efe9;border:1px solid #ddd6c8;font:12px/1.7 ui-monospace,Menlo,monospace;white-space:pre-wrap;max-height:30vh;overflow:auto"></pre>
       <div class="boot-hint" id="boot-hint">点上面按钮进入 3D 走廊（不点也不影响看项目）</div>
     </div>
   </div>
@@ -103,15 +105,53 @@
         s1.onerror = function () { hint.textContent = '主程序加载失败，按 F12 看控制台'; loading = false; };
         document.body.appendChild(s1);
       }
+      /* deep diagnostic */
+      function dumpResources(tag) {
+        try {
+          var rs = performance.getEntriesByType('resource') || [];
+          var bad = rs.filter(function (r) { return r.transferSize === 0 && r.duration > 1500; });
+          var slow = rs.filter(function (r) { return r.duration > 5000; });
+          diag(tag + ' 资源: ' + rs.length + ' 个, 0字节/慢(' + bad.length + '), >5s(' + slow.length + ')');
+          bad.slice(0, 5).forEach(function (r) { diag('  未加载: ' + r.name.split('/').pop() + ' dur=' + Math.round(r.duration) + 'ms'); });
+          slow.slice(0, 5).forEach(function (r) { diag('  慢: ' + r.name.split('/').pop() + ' ' + Math.round(r.duration) + 'ms'); });
+        } catch (e) { diag('资源统计失败: ' + e.message); }
+      }
+      function deepCheck() {
+        diag('UA: ' + navigator.userAgent.slice(0, 90));
+        var hasCanvas = !!document.querySelector('canvas');
+        diag('canvas: ' + (hasCanvas ? '存在' : '不存在'));
+        dumpResources('20s');
+        if (!hasCanvas) {
+          fetch('./assets/app.js', { method: 'HEAD' }).then(function (r) {
+            diag('app.js HEAD: ' + r.status + ' ' + (r.headers.get('content-length') || '?'));
+          }).catch(function (e) { diag('app.js 取不到: ' + e.message); });
+          diag('结论：主程序没跑起来（脚本未执行）');
+        } else {
+          diag('结论：画布在，但 3D 没渲染内容');
+        }
+      }
+      var btn = document.getElementById('boot-enter');
+      if (btn) btn.addEventListener('click', function () { btn.disabled = true; btn.style.opacity = '.45'; btn.textContent = '正在载入…'; load3d(); });
+      var loading = false;
+      function load3d() {
+        if (loading) return; loading = true;
+        hint.textContent = '正在载入 3D 走廊…（约 1.4MB，这条线路要 20–40 秒）';
+        var s1 = document.createElement('script');
+        s1.type = 'module'; s1.src = './assets/app.js';
+        s1.onerror = function () { hint.textContent = '主程序加载失败，按 F12 看控制台'; loading = false; };
+        document.body.appendChild(s1);
+      }
       /* blank-render watch */
       var watchCanvas = setInterval(function () {
         if (!document.querySelector('canvas')) return;
         clearInterval(watchCanvas);
         setTimeout(function () {
+          deepCheck();
           var t = document.body.innerText || '';
           if (!/EXPLORER|Click a door|ACHIEVEMENTS/i.test(t)) {
             diag('canvas created but nothing rendered in 12s (3D render failed)');
             diag('2D fallback: https://0x101008.github.io/portfolio/');
+            dumpResources('12s');
           }
         }, 12000);
       }, 500);
