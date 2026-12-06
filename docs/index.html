@@ -65,6 +65,8 @@
       </ul>
       <pre id="boot-diag" style="display:none;margin:16px 0 0;padding:12px;background:#f2efe9;border:1px solid #ddd6c8;font:12px/1.7 ui-monospace,Menlo,monospace;white-space:pre-wrap;max-height:34vh;overflow:auto"></pre>
       <button id="boot-enter" style="margin:0 0 18px;padding:12px 22px;border:1px solid #1a1a1a;background:#1a1a1a;color:#fafafa;font:15px/1 ui-sans-serif;border-radius:2px;cursor:pointer">进入 3D 走廊</button>
+      <button id="boot-enter" style="margin:0 0 18px;padding:12px 22px;border:1px solid #1a1a1a;background:#1a1a1a;color:#fafafa;font:15px/1 ui-sans-serif;border-radius:2px;cursor:pointer">进入 3D 走廊</button>
+      <pre id="boot-diag" style="display:none;margin:0 0 16px;padding:12px;background:#f2efe9;border:1px solid #ddd6c8;font:12px/1.7 ui-monospace,Menlo,monospace;white-space:pre-wrap;max-height:30vh;overflow:auto"></pre>
       <div class="boot-hint" id="boot-hint">点上面按钮进入 3D 走廊（不点也不影响看项目）</div>
     </div>
   </div>
@@ -88,6 +90,38 @@
       var screen = document.getElementById('boot-screen');
       var hint = document.getElementById('boot-hint');
       var t0 = Date.now();
+      var loading = false;
+      function load3d() {
+        if (loading) return; loading = true;
+        hint.textContent = '正在载入 3D 走廊…（约 1.4MB，这条线路要 20–40 秒）';
+        var s1 = document.createElement('script');
+        s1.type = 'module'; s1.src = './assets/app.js';
+        s1.onerror = function () { hint.textContent = '主程序加载失败，按 F12 看控制台'; loading = false; };
+        document.body.appendChild(s1);
+      }
+      /* boot-diag-js */
+      var diagEl = document.getElementById('boot-diag');
+      var diagLines = [];
+      function diag(line) {
+        diagLines.push(line);
+        if (diagEl) { diagEl.style.display = 'block'; diagEl.textContent = diagLines.join('\n'); }
+      }
+      (function () {
+        try {
+          var c = document.createElement('canvas');
+          var gl2 = c.getContext('webgl2');
+          var gl1 = gl2 ? null : c.getContext('webgl');
+          var gl = gl2 || gl1, renderer = 'n/a';
+          if (gl) {
+            var ext = gl.getExtension('WEBGL_debug_renderer_info');
+            renderer = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+          }
+          diag('WebGL2: ' + (gl2 ? '支持' : '不支持') + ' | WebGL1: ' + (gl1 ? '支持' : (gl2 ? 'n/a' : '不支持')) + ' | 渲染器: ' + renderer);
+        } catch (e) { diag('WebGL 检测失败: ' + e.message); }
+      })();
+      window.addEventListener('error', function (e) { if (e && e.message) diag('页面错误: ' + e.message); });
+      var btn = document.getElementById('boot-enter');
+      if (btn) btn.addEventListener('click', function () { btn.disabled = true; btn.style.opacity = '.45'; btn.textContent = '正在载入…'; load3d(); });
       var loading = false;
       function load3d() {
         if (loading) return; loading = true;
