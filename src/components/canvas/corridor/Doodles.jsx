@@ -20,10 +20,10 @@ const Doodles = () => {
 
     // Load all sketch textures
     const textures = useTexture({
-        paperBall: 'https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/corridor/decorations/paper_ball.webp',
-        paperAirplane: 'https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/corridor/decorations/paper_airplane.webp',
-        pencil: 'https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/corridor/decorations/pencil.webp',
-        coffeeCup: 'https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/corridor/decorations/coffee_cup.webp',
+        paperBall: './textures/corridor/decorations/paper_ball.webp',
+        paperAirplane: './textures/corridor/decorations/paper_airplane.webp',
+        pencil: './textures/corridor/decorations/pencil.webp',
+        coffeeCup: './textures/corridor/decorations/coffee_cup.webp',
     });
 
     // Set color space for all textures

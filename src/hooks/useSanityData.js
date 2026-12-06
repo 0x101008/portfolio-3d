@@ -104,7 +104,7 @@ export function loadSanityData() {
                         ...p,
                         front: frontUrl,
                         painted: paintedUrl,
-                        techStack: p.techStack ? p.techStack.map(t => 'https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/gallery/' + t) : []
+                        techStack: p.techStack ? p.techStack.map(t => './textures/gallery/' + t) : []
                     };
                 });
             }

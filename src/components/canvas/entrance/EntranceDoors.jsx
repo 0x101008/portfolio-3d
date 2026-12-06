@@ -9,7 +9,7 @@ import { useAchievements } from '../../../context/AchievementsContext';
 import { isTouchDevice } from '../../../utils/deviceDetect';
 
 // Use same font as App.jsx preload (Inter) - works reliably
-const FONT_URL = 'https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/fonts/inter-400.woff2'; // 本地字体：原来指向 fonts.gstatic.com，国内会一直等
+const FONT_URL = './fonts/inter-400.woff2'; // 本地字体：原来指向 fonts.gstatic.com，国内会一直等
 
 
 
@@ -54,34 +54,34 @@ const EntranceDoors = ({
     const isMobileDevice = typeof window !== 'undefined' && (isTouchDevice() || window.innerWidth < 1000);
     const dummyTex = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
-    const frameTexture = useTexture('https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/doors/frame_sketch.webp');
-    const doorLeftTexture = useTexture('https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/doors/door_left_sketch.webp');
-    const doorRightTexture = useTexture('https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/doors/door_right_sketch.webp');
+    const frameTexture = useTexture('./textures/doors/frame_sketch.webp');
+    const doorLeftTexture = useTexture('./textures/doors/door_left_sketch.webp');
+    const doorRightTexture = useTexture('./textures/doors/door_right_sketch.webp');
 
     // Mobile optimization: Don't load painted textures or handles on phones
-    const doorRightPaintedTexture = useTexture(isMobileDevice ? dummyTex : 'https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/doors/door_right_painted.webp');
-    const doorLeftPaintedTexture = useTexture(isMobileDevice ? dummyTex : 'https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/doors/door_left_painted.webp');
-    const handleLeftTexture = useTexture('https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/doors/handle_left_sketch.webp');
-    const handleLeftPaintedTexture = useTexture(isMobileDevice ? dummyTex : 'https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/doors/handle_left_painted.webp');
-    const handleRightTexture = useTexture('https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/doors/handle_right_sketch.webp');
-    const handleRightPaintedTexture = useTexture(isMobileDevice ? dummyTex : 'https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/doors/handle_right_painted.webp');
+    const doorRightPaintedTexture = useTexture(isMobileDevice ? dummyTex : './textures/doors/door_right_painted.webp');
+    const doorLeftPaintedTexture = useTexture(isMobileDevice ? dummyTex : './textures/doors/door_left_painted.webp');
+    const handleLeftTexture = useTexture('./textures/doors/handle_left_sketch.webp');
+    const handleLeftPaintedTexture = useTexture(isMobileDevice ? dummyTex : './textures/doors/handle_left_painted.webp');
+    const handleRightTexture = useTexture('./textures/doors/handle_right_sketch.webp');
+    const handleRightPaintedTexture = useTexture(isMobileDevice ? dummyTex : './textures/doors/handle_right_painted.webp');
 
     // Dynamic textures for mobile
-    const doorBackTexture = useTexture(isMobileDevice ? 'https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/doors/door_back.webp' : 'https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/doors/door_back_left_sketch.webp');
-    const edgeTexture = useTexture(isMobileDevice ? 'https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/doors/pien_sketch.webp' : 'https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/doors/pien.webp');
+    const doorBackTexture = useTexture(isMobileDevice ? './textures/doors/door_back.webp' : './textures/doors/door_back_left_sketch.webp');
+    const edgeTexture = useTexture(isMobileDevice ? './textures/doors/pien_sketch.webp' : './textures/doors/pien.webp');
 
-    const bricksTexture = useTexture('https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/entrance/wall_bricks_2.webp');
-    const stonePathTexture = useTexture('https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/entrance/stone-path.webp');
-    // const catTexture = useTexture('https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/entrance/cat_sketch.webp'); // Old side cat
-    const catFrontBodyTexture = useTexture('https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/entrance/cat_front_body.webp');
-    const windowSketchTexture = useTexture('https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/entrance/window_sketch.webp');
-    const avatarWindowTexture = useTexture('https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/entrance/avatar_window.webp');
-    const treeTexture = useTexture('https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/entrance/tree_sketch.webp');
-    const mouseTexture = useTexture('https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/entrance/mouse_hanging.webp');
-    const potTexture = useTexture('https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/entrance/pot_with_duck.webp');
-    const bugTexture = useTexture('https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/entrance/bug_sketch.webp');
-    const inkSplashTexture = useTexture('https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/images/ink-splash.webp');
-    const speechBubbleTexture = useTexture('https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/entrance/speech_bubble.webp');
+    const bricksTexture = useTexture('./textures/entrance/wall_bricks_2.webp');
+    const stonePathTexture = useTexture('./textures/entrance/stone-path.webp');
+    // const catTexture = useTexture('./textures/entrance/cat_sketch.webp'); // Old side cat
+    const catFrontBodyTexture = useTexture('./textures/entrance/cat_front_body.webp');
+    const windowSketchTexture = useTexture('./textures/entrance/window_sketch.webp');
+    const avatarWindowTexture = useTexture('./textures/entrance/avatar_window.webp');
+    const treeTexture = useTexture('./textures/entrance/tree_sketch.webp');
+    const mouseTexture = useTexture('./textures/entrance/mouse_hanging.webp');
+    const potTexture = useTexture('./textures/entrance/pot_with_duck.webp');
+    const bugTexture = useTexture('./textures/entrance/bug_sketch.webp');
+    const inkSplashTexture = useTexture('./images/ink-splash.webp');
+    const speechBubbleTexture = useTexture('./textures/entrance/speech_bubble.webp');
 
     // Cat Ref
     const leftPupilRef = useRef();
@@ -935,7 +935,7 @@ const EntranceDoors = ({
                 color="#1a1a1a"
                 anchorX="center"
                 anchorY="middle"
-                font="https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/fonts/CabinSketch-Bold.sub.ttf"
+                font="./fonts/CabinSketch-Bold.sub.ttf"
                 outlineWidth={0.015}
                 outlineColor="#ffffff"
                 clipRect={[-1, -0.5, -1 + (clipProgress * 2.5), 0.5]}
