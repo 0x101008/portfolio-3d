@@ -218,7 +218,7 @@ const Door = ({
             {/* SPATIAL AUDIO NODES (Attached slightly in front of the door) */}
             <PositionalAudio
                 ref={hoverAudioRef}
-                url="./sounds/uchyleniedrzwi.mp3"
+                url="https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/sounds/uchyleniedrzwi.mp3"
                 distanceModel="exponential"
                 rolloffFactor={ENTRANCE_DOOR_AUDIO_SETTINGS.rolloff}
                 refDistance={ENTRANCE_DOOR_AUDIO_SETTINGS.distance}
@@ -226,7 +226,7 @@ const Door = ({
             />
             <PositionalAudio
                 ref={openAudioRef}
-                url="./sounds/otwarciedrzwi.mp3"
+                url="https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/sounds/otwarciedrzwi.mp3"
                 distanceModel="exponential"
                 rolloffFactor={ENTRANCE_DOOR_AUDIO_SETTINGS.rolloff}
                 refDistance={ENTRANCE_DOOR_AUDIO_SETTINGS.distance}

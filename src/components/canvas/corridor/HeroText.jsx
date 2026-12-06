@@ -4,8 +4,8 @@ import { Text } from '@react-three/drei';
 import * as THREE from 'three';
 
 // Local fonts for sketch-style typography (TTF format required by troika)
-const RUBIK_SCRIBBLE_URL = './fonts/RubikScribble-Regular.sub.ttf';
-const CABIN_SKETCH_URL = './fonts/CabinSketch-Regular.sub.ttf';
+const RUBIK_SCRIBBLE_URL = 'https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/fonts/RubikScribble-Regular.sub.ttf';
+const CABIN_SKETCH_URL = 'https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/fonts/CabinSketch-Regular.sub.ttf';
 
 // Global flag - draw animation only happens ONCE per page load
 let hasPlayedDrawAnimation = false;
