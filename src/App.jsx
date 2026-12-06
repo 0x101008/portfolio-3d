@@ -127,6 +127,13 @@ function DocumentMetaBridge() {
 
 function AppContent() {
   const [isLoaded, setIsLoaded] = useState(false);
+  // 预加载完成后彻底移除预加载层（它只是视觉层，不能挡住画布点击）
+  useEffect(() => {
+    if (!isLoaded) return;
+    const el = document.getElementById('preloader');
+    if (el) { el.style.pointerEvents = 'none'; el.style.display = 'none'; }
+  }, [isLoaded]);
+
   // 兜底：网络再慢也不让用户对着白屏——12 秒后强制放行
   useEffect(() => {
     const force = setTimeout(() => setIsLoaded(true), 12000);

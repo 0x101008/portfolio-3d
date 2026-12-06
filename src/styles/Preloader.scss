@@ -9,7 +9,8 @@
     @include fullscreen;
     z-index: $z-preloader;
     // No background on container itself, the halves handle it
-    pointer-events: auto;
+    // 预加载只是视觉层：绝不能挡住 3D 画布的点击（否则点门没反应）
+    pointer-events: none;
     cursor: auto;
 
     &__half {
@@ -67,4 +68,8 @@
         z-index: 20;
         mix-blend-mode: multiply; // Make it look written on paper
     }
+}
+.preloader.done,
+.preloader.done .preloader__half {
+    pointer-events: none;
 }
