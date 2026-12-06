@@ -42,8 +42,8 @@ function buildJsonLd(globalInfo, projects, studio, awards, faqList) {
     const person = {
         '@type': 'Person',
         '@id': 'https://itomdev.com/#person',
-        name: 'Tomasz Szmajda',
-        alternateName: ['ITom', 'ITom Dev', 'Tomasz ITom Szmajda'],
+        name: '0x101008',
+        alternateName: ['0x101008', 'Foxora', '家庭云'],
         url: 'https://itomdev.com',
         jobTitle: 'Creative Frontend Developer',
         description: globalInfo?.aboutMe || 'Creative developer specializing in 3D web experiences.',
@@ -64,8 +64,8 @@ function buildJsonLd(globalInfo, projects, studio, awards, faqList) {
         '@type': 'WebSite',
         '@id': 'https://itomdev.com/#website',
         url: 'https://itomdev.com',
-        name: globalInfo?.siteTitle || 'Tomasz "ITom" Szmajda | Creative 3D Portfolio',
-        description: globalInfo?.siteDescription || 'Interactive 3D Developer Portfolio by Tomasz Szmajda',
+        name: globalInfo?.siteTitle || '0x101008 — 手绘三维作品集',
+        description: globalInfo?.siteDescription || '一条手绘的 3D 走廊：四扇门通向关于、作品、在工作与联系四个房间',
         publisher: { '@id': 'https://itomdev.com/#person' }
     };
     graph.push(website);
@@ -102,7 +102,7 @@ function buildJsonLd(globalInfo, projects, studio, awards, faqList) {
         graph.push({
             '@type': 'ItemList',
             '@id': 'https://itomdev.com/#projectslist',
-            name: 'Portfolio Projects by Tomasz "ITom" Szmajda',
+            name: '0x101008 的项目',
             description: 'Selected web development projects showcasing React, Three.js, and creative frontend engineering.',
             numberOfItems: projects.length,
             itemListElement: projects.map((p, i) => ({
@@ -224,7 +224,7 @@ function buildJsonLd(globalInfo, projects, studio, awards, faqList) {
         graph.push({
             '@type': 'ItemList',
             '@id': 'https://itomdev.com/#awardslist',
-            name: 'Web Design Awards received by Tomasz "ITom" Szmajda',
+            name: '0x101008 的里程碑',
             numberOfItems: awards.length,
             itemListElement: awards.map((a, i) => ({
                 '@type': 'ListItem',
@@ -250,7 +250,7 @@ function buildJsonLd(globalInfo, projects, studio, awards, faqList) {
 
 // Helper to generate the llms.txt content in clean Markdown
 function buildLlmsTxt(globalInfo, projects, studio, awards, faqList) {
-    const siteTitle = globalInfo?.siteTitle || 'Tomasz "ITom" Szmajda | Creative 3D Portfolio';
+    const siteTitle = globalInfo?.siteTitle || '0x101008 — 手绘三维作品集';
     const siteDescription = globalInfo?.siteDescription || 'Interactive 3D Developer Portfolio';
     const aboutMe = globalInfo?.aboutMe || 'I am a creative developer specializing in 3D web experiences.';
 
@@ -317,7 +317,7 @@ export function generateSeoHtml() {
                 cachedLlmsContent = buildLlmsTxt(globalInfo, projects, studio, awards, faqList);
             } catch (e) {
                 console.error('SEO Plugin Error: Failed to fetch Sanity data for llms.txt', e);
-                cachedLlmsContent = `# Tomasz Szmajda\n> Creative Developer\n`;
+                cachedLlmsContent = `# 0x101008\n> 自建服务与 AI 应用\n`;
             }
         }
         return cachedLlmsContent;
@@ -352,7 +352,7 @@ export function generateSeoHtml() {
                 ]);
 
                 // Fallback values if globalInfo is not yet created in Sanity
-                const siteTitle = globalInfo?.siteTitle || 'ITom - Creative Developer';
+                const siteTitle = globalInfo?.siteTitle || '0x101008 — 手绘三维作品集';
                 const siteDescription = globalInfo?.siteDescription || 'Interactive 3D portfolio of a creative web developer.';
                 const aboutMe = globalInfo?.aboutMe || 'I am a creative developer specializing in 3D web experiences.';
 
