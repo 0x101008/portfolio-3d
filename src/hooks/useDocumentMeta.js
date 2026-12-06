@@ -101,9 +101,9 @@ export function useDocumentMeta() {
         if (!isHandlingPopState.current && lastPushedRoom.current !== currentRoom) {
             // Use replaceState for the very first load, pushState for subsequent navigations
             if (lastPushedRoom.current === undefined) {
-                window.try { history.replaceState({ room: currentRoom }, '', meta.path); } catch (e) { /* 忽略跨源/沙箱限制 */ }
+                try { window.history.replaceState({ room: currentRoom }, '', meta.path); } catch (e) { /* 跨源/沙箱限制下忽略 */ }
             } else {
-                window.try { history.pushState({ room: currentRoom }, '', meta.path); } catch (e) { /* 同上 */ }
+                try { window.history.pushState({ room: currentRoom }, '', meta.path); } catch (e) { /* 同上 */ }
             }
             lastPushedRoom.current = currentRoom;
         }
