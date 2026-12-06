@@ -33,6 +33,12 @@
     "sameAs": ["https://github.com/0x101008"]
   }
   </script>
+  <!-- 预加载层只是视觉层：绝不能挡住 3D 画布的点击 -->
+  <style>
+    .preloader, .preloader__half, .preloader__word, .preloader__percentage, .preloader__ring {
+      pointer-events: none !important;
+    }
+  </style>
 </head>
 
 <body>
