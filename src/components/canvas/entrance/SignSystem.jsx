@@ -5,8 +5,8 @@ import * as THREE from 'three';
 
 const SignSystem = (props) => {
     const groupRef = useRef();
-    const signTexture = useTexture('https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/entrance/sign.webp');
-    const mountTexture = useTexture('https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/entrance/belka.webp');
+    const signTexture = useTexture('./textures/entrance/sign.webp');
+    const mountTexture = useTexture('./textures/entrance/belka.webp');
 
     // Physics parameters
     const timeOffset = useMemo(() => Math.random() * 100, []);

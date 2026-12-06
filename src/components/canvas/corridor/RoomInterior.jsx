@@ -41,10 +41,10 @@ const RoomInterior = memo(({ label, showRoom, onReady, isExiting }) => {
     const roomZ = -corridorDepth - roomDepth / 2;
 
     // Load corridor textures
-    const floorTexSrc = useTexture('https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/corridor/kawalekpodlogi.webp');
-    const wallTexSrc = useTexture('https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/corridor/wall_texture.webp');
-    const ceilingTexSrc = useTexture('https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/corridor/ceiling_texture.webp');
-    const bbTexSrc = useTexture('https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/corridor/texturadoprogow.webp');
+    const floorTexSrc = useTexture('./textures/corridor/kawalekpodlogi.webp');
+    const wallTexSrc = useTexture('./textures/corridor/wall_texture.webp');
+    const ceilingTexSrc = useTexture('./textures/corridor/ceiling_texture.webp');
+    const bbTexSrc = useTexture('./textures/corridor/texturadoprogow.webp');
 
     // Memoize textured materials for mini-corridor
     const materials = useMemo(() => {

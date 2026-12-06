@@ -70,7 +70,7 @@ if (isLowEnd) {
   filteredLoader.forEach(path => useLoader.preload(TextureLoader, path));
 }
 
-const FONT_URL = 'https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/fonts/inter-400.woff2'; // 本地字体：原来指向 fonts.gstatic.com，国内会一直等
+const FONT_URL = './fonts/inter-400.woff2'; // 本地字体：原来指向 fonts.gstatic.com，国内会一直等
 
 // Helper component to handle global audio enable on interaction
 const GlobalAudioEnabler = () => {
@@ -92,7 +92,7 @@ const GlobalAudioEnabler = () => {
 // Scene background using corridor wall texture (static, no animation)
 const PaperSceneBackground = () => {
   const { scene } = useThree();
-  const texture = useTexture('https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/paper-texture.webp');
+  const texture = useTexture('./textures/paper-texture.webp');
 
   useEffect(() => {
     texture.colorSpace = THREE.SRGBColorSpace;

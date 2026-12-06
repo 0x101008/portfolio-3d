@@ -13,7 +13,7 @@ const Tunnel = ({ parallax = { x: 0, y: 0 } }) => {
     const meshRef = useRef();
 
     // Load paper texture
-    const paperTexture = useTexture('https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/paper-texture.webp');
+    const paperTexture = useTexture('./textures/paper-texture.webp');
 
     // Configure texture for tiling
     useMemo(() => {

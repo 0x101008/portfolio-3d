@@ -167,7 +167,7 @@ const StoryMilestone = ({
                 color={styles.titleColor}
                 anchorX="center"
                 anchorY="middle"
-                font="https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/fonts/CabinSketch-Bold.sub.ttf"
+                font="./fonts/CabinSketch-Bold.sub.ttf"
                 fillOpacity={0}
             >
                 {title}
@@ -182,7 +182,7 @@ const StoryMilestone = ({
                     color={styles.subtitleColor}
                     anchorX="center"
                     anchorY="middle"
-                    font="https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/fonts/CabinSketch-Regular.sub.ttf"
+                    font="./fonts/CabinSketch-Regular.sub.ttf"
                     fillOpacity={0}
                 >
                     {subtitle}

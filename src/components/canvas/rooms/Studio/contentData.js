@@ -67,8 +67,8 @@ const RAW_CONTENT_DATA = [
         platform: 'blog',
         title: 'Multiverse / 多元宇宙相遇模拟器',
         description: '纯前端的多宇宙相遇模拟：缘分概率、星图与叙事引擎，零后端也能跑。GitHub Pages 上可直接体验。',
-        frontTexture: 'https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/studio/mine_multiverse.webp',
-        paintedFrontTexture: 'https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/studio/mine_multiverse_painted.webp',
+        frontTexture: './textures/studio/mine_multiverse.webp',
+        paintedFrontTexture: './textures/studio/mine_multiverse_painted.webp',
         url: 'https://0x101008.github.io/multiverse/',
         date: '2026-07-15',
         views: 'live',
@@ -79,8 +79,8 @@ const RAW_CONTENT_DATA = [
         platform: 'blog',
         title: 'She Life / 她没有完整的一生',
         description: '一个只有一千个 token 的她。海面转场、真实的潮汐节奏，与一段会被自己忘记的对话。',
-        frontTexture: 'https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/studio/mine_shelife.webp',
-        paintedFrontTexture: 'https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/studio/mine_shelife_painted.webp',
+        frontTexture: './textures/studio/mine_shelife.webp',
+        paintedFrontTexture: './textures/studio/mine_shelife_painted.webp',
         url: 'https://0x101008.github.io/she-life/',
         date: '2026-06-02',
         views: 'live',
@@ -91,8 +91,8 @@ const RAW_CONTENT_DATA = [
         platform: 'youtube',
         title: 'Sticker / 时光信笺',
         description: '写完就消失的纸条：附图、密码保护、一次性销毁，PHP 单文件部署，附 Nginx 防直读配置。',
-        frontTexture: 'https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/studio/mine_sticker.webp',
-        paintedFrontTexture: 'https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/studio/mine_sticker_painted.webp',
+        frontTexture: './textures/studio/mine_sticker.webp',
+        paintedFrontTexture: './textures/studio/mine_sticker_painted.webp',
         url: 'https://0x101008.github.io/sticker/',
         date: '2026-05-18',
         views: 'php',
@@ -103,8 +103,8 @@ const RAW_CONTENT_DATA = [
         platform: 'youtube',
         title: '家庭云 / Homelab',
         description: '一台 PVE、一张显卡、一条隧道：家里跑着门户、阅读站、影视站、知识库与蜜罐，全部自己运维。',
-        frontTexture: 'https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/studio/mine_homelab.webp',
-        paintedFrontTexture: 'https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/studio/mine_homelab_painted.webp',
+        frontTexture: './textures/studio/mine_homelab.webp',
+        paintedFrontTexture: './textures/studio/mine_homelab_painted.webp',
         url: 'https://github.com/0x101008',
         date: '2026-04-01',
         views: 'ops',
@@ -115,8 +115,8 @@ const RAW_CONTENT_DATA = [
         platform: 'blog',
         title: 'Portfolio 2D / 手绘速写本',
         description: '手写 WebGL 撕纸转场的二维作品集，零依赖、首屏 87KB——这一版 3D 就是从它长出来的。',
-        frontTexture: 'https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/studio/mine_portfolio2d.webp',
-        paintedFrontTexture: 'https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/studio/mine_portfolio2d_painted.webp',
+        frontTexture: './textures/studio/mine_portfolio2d.webp',
+        paintedFrontTexture: './textures/studio/mine_portfolio2d_painted.webp',
         url: 'https://0x101008.github.io/portfolio/',
         date: '2026-03-10',
         views: '2d',
@@ -124,12 +124,12 @@ const RAW_CONTENT_DATA = [
     },
 ];
 
-const ytTextures = ['https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/studio/tvfront_filmikprojektdlamultiego.webp', 'https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/studio/tvfront_filmikedytowaniezdjec.webp'];
-const ytPaintedTextures = ['https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/studio/tvfront_filmikprojektdlamultiego_painted.webp', 'https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/studio/tvfront_filmikedytowaniezdjec_painted.webp'];
-const blogTextures = ['https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/studio/monitorfront_postnafbdoublewinner.webp'];
-const blogPaintedTextures = ['https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/studio/monitorfront_postnafbdoublewinner_painted.webp'];
-const ttTextures = ['https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/studio/phonefront_followmeontiktok.webp'];
-const ttPaintedTextures = ['https://cdn.jsdelivr.net/gh/0x101008/portfolio-3d@main/cdn/textures/studio/phonefront_followmeontiktok_painted.webp'];
+const ytTextures = ['./textures/studio/tvfront_filmikprojektdlamultiego.webp', './textures/studio/tvfront_filmikedytowaniezdjec.webp'];
+const ytPaintedTextures = ['./textures/studio/tvfront_filmikprojektdlamultiego_painted.webp', './textures/studio/tvfront_filmikedytowaniezdjec_painted.webp'];
+const blogTextures = ['./textures/studio/monitorfront_postnafbdoublewinner.webp'];
+const blogPaintedTextures = ['./textures/studio/monitorfront_postnafbdoublewinner_painted.webp'];
+const ttTextures = ['./textures/studio/phonefront_followmeontiktok.webp'];
+const ttPaintedTextures = ['./textures/studio/phonefront_followmeontiktok_painted.webp'];
 
 let ytIdx = 0, blogIdx = 0, ttIdx = 0;
 let ytPIdx = 0, blogPIdx = 0, ttPIdx = 0;
