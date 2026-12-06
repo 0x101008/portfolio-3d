@@ -293,6 +293,22 @@ const Preloader = ({ onComplete, ready }) => {
   // ----------------------------------------
   const exitStarted = useRef(false);
 
+  // 兜底：只要有一个资源挂起（网络/被限速），进度就会永远停在 90% 左右。
+  // 这里加一条硬超时：18 秒后无论进度多少都放行，宁可先进场也不让用户对着白屏。
+  useEffect(() => {
+    const t = setTimeout(() => {
+      if (!exitStarted.current) {
+        displayProgressRef.current = 100;
+        trackerRef.current.val = 100;
+        [textLeftRef.current, textRightRef.current].forEach((el) => {
+          if (el) el.textContent = '100%';
+        });
+        startExit();
+      }
+    }, 18000);
+    return () => clearTimeout(t);
+  }, []);
+
   // Fallback trigger if ready becomes true AFTER 99.5% reached
   useEffect(() => {
     if (displayProgressRef.current >= 99.5 && ready && !exitStarted.current) {
