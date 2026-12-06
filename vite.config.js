@@ -28,7 +28,7 @@ function serveStaticStartPage() {
 
 // https://vite.dev/config/
 export default defineConfig({
-    base: "/portfolio-3d/",
+    base: "./",
   plugins: [serveStaticStartPage(), react(), viteCompression()],
   server: {
     proxy: {

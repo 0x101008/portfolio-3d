@@ -38,38 +38,38 @@ const FALLBACK_PROJECTS = [
     {
         id: 'monetune',
         title: 'MONETUNE',
-        front: '/portfolio-3d/textures/gallery/monetuneprzod.webp',
-        painted: '/portfolio-3d/textures/gallery/monetuneprzod_painted.webp',
+        front: './textures/gallery/monetuneprzod.webp',
+        painted: './textures/gallery/monetuneprzod_painted.webp',
         url: 'https://monetune.pl',
         description: 'MoneTune is a step-by-step blueprint that teaches beginners how to generate passive income using AI-created music. Without any musical skills, you will learn how to easily produce professional tracks, publish them on platforms like Spotify, and monetize your digital assets.',
-        techStack: ['/portfolio-3d/textures/gallery/wordpresslogo.webp', '/portfolio-3d/textures/gallery/elementorlogo.webp', '/portfolio-3d/textures/gallery/phplogo.webp', '/portfolio-3d/textures/gallery/csslogo.webp']
+        techStack: ['./textures/gallery/wordpresslogo.webp', './textures/gallery/elementorlogo.webp', './textures/gallery/phplogo.webp', './textures/gallery/csslogo.webp']
     },
     {
         id: 'timber',
         title: 'TIMBERKITTY',
-        front: '/portfolio-3d/textures/gallery/timberkittyprzod.webp',
-        painted: '/portfolio-3d/textures/gallery/timberkittyprzod_painted.webp',
+        front: './textures/gallery/timberkittyprzod.webp',
+        painted: './textures/gallery/timberkittyprzod_painted.webp',
         url: 'https://timberkitty.netlify.app',
         description: 'TimberKitty is an addictive, free-to-play browser arcade game built in pure JavaScript. Players control a lumberjack cat to chop wood, save birds, complete daily missions, and compete on global leaderboards.',
-        techStack: ['/portfolio-3d/textures/gallery/jslogo.webp', '/portfolio-3d/textures/gallery/htmllogo.webp', '/portfolio-3d/textures/gallery/csslogo.webp', '/portfolio-3d/textures/gallery/firebaselogo.webp']
+        techStack: ['./textures/gallery/jslogo.webp', './textures/gallery/htmllogo.webp', './textures/gallery/csslogo.webp', './textures/gallery/firebaselogo.webp']
     },
     {
         id: 'young',
         title: 'YOUNG MULTI',
-        front: '/portfolio-3d/textures/gallery/youngmultiprzod.webp',
-        painted: '/portfolio-3d/textures/gallery/youngmultiprzod_painted.webp',
+        front: './textures/gallery/youngmultiprzod.webp',
+        painted: './textures/gallery/youngmultiprzod_painted.webp',
         url: 'https://young-multi-strona.netlify.app',
         description: 'A sleek, modern concept website dedicated to the Polish rapper and creator Young Multi. It serves as a promotional landing page designed to highlight his personal brand, music, and online presence.',
-        techStack: ['/portfolio-3d/textures/gallery/reactlogo.webp', '/portfolio-3d/textures/gallery/tailwindlogo.webp', '/portfolio-3d/textures/gallery/htmllogo.webp', '/portfolio-3d/textures/gallery/netlifylogo.webp']
+        techStack: ['./textures/gallery/reactlogo.webp', './textures/gallery/tailwindlogo.webp', './textures/gallery/htmllogo.webp', './textures/gallery/netlifylogo.webp']
     },
     {
         id: 'bio',
         title: 'BIO',
-        front: '/portfolio-3d/textures/gallery/bioprzod.webp',
-        painted: '/portfolio-3d/textures/gallery/bioprzod_painted.webp',
+        front: './textures/gallery/bioprzod.webp',
+        painted: './textures/gallery/bioprzod_painted.webp',
         url: 'https://tomkingbio.netlify.app',
         description: 'A fast, modern personal bio page serving as a central hub for my digital footprint. It showcases my latest coding projects, web development services, YouTube videos, and recommended music artists.',
-        techStack: ['/portfolio-3d/textures/gallery/htmllogo.webp', '/portfolio-3d/textures/gallery/csslogo.webp', '/portfolio-3d/textures/gallery/jslogo.webp', '/portfolio-3d/textures/gallery/netlifylogo.webp']
+        techStack: ['./textures/gallery/htmllogo.webp', './textures/gallery/csslogo.webp', './textures/gallery/jslogo.webp', './textures/gallery/netlifylogo.webp']
     },
 ];
 
@@ -228,8 +228,8 @@ const GalleryRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
     const paintedTextures = useTexture(paintedUrls);
 
     // Load the universal back texture and the button texture conditionally
-    const backTextureRaw = useTexture(canHover ? '/portfolio-3d/textures/gallery/tylkartki_painted.webp' : '/portfolio-3d/textures/gallery/tylkartki.webp');
-    const overlayTextureRaw = useTexture(canHover ? '/portfolio-3d/textures/gallery/przyciskdotylukartki_painted.webp' : '/portfolio-3d/textures/gallery/przyciskdotylukartki.webp');
+    const backTextureRaw = useTexture(canHover ? './textures/gallery/tylkartki_painted.webp' : './textures/gallery/tylkartki.webp');
+    const overlayTextureRaw = useTexture(canHover ? './textures/gallery/przyciskdotylukartki_painted.webp' : './textures/gallery/przyciskdotylukartki.webp');
 
     // Preload tech stack logos to prevent stuttering on first flip
     // We use the same conditional logic: painted on desktop, regular on touch
@@ -277,7 +277,7 @@ const GalleryRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
             const techStack = projectData.techStack.map(path => {
                 if (!canHover) return path; // Keep regular
                 const name = path.split('/').pop().replace('.webp', '');
-                if (name === 'csslogo') return '/portfolio-3d/textures/gallery/css3logo_painted.webp';
+                if (name === 'csslogo') return './textures/gallery/css3logo_painted.webp';
                 return `/portfolio-3d/textures/gallery/${name}_painted.webp`;
             });
 
@@ -360,12 +360,12 @@ const GalleryRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
     });
 
     // --- GEOMETRY & MATERIALS ---
-    const floorTexture = useTexture('/portfolio-3d/textures/gallery/floor.webp');
-    const railingTexture = useTexture('/portfolio-3d/textures/gallery/railing.webp');
-    const housesTexture = useTexture('/portfolio-3d/textures/gallery/domki.webp');
-    const cityTexture = useTexture('/portfolio-3d/textures/gallery/miastotlo.webp');
-    const birdTexture = useTexture('/portfolio-3d/textures/gallery/bird_gray.webp');
-    const clothespinTexture = useTexture('/portfolio-3d/textures/gallery/klamerka.webp');
+    const floorTexture = useTexture('./textures/gallery/floor.webp');
+    const railingTexture = useTexture('./textures/gallery/railing.webp');
+    const housesTexture = useTexture('./textures/gallery/domki.webp');
+    const cityTexture = useTexture('./textures/gallery/miastotlo.webp');
+    const birdTexture = useTexture('./textures/gallery/bird_gray.webp');
+    const clothespinTexture = useTexture('./textures/gallery/klamerka.webp');
 
     useEffect(() => {
         if (floorTexture) {
@@ -399,7 +399,7 @@ const GalleryRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
         const thresholdMat = new THREE.MeshBasicMaterial({
             color: '#e0e0e0',
             map: (() => {
-                const t = new THREE.TextureLoader().load('/portfolio-3d/textures/corridor/texturadoprogow.webp');
+                const t = new THREE.TextureLoader().load('./textures/corridor/texturadoprogow.webp');
                 t.colorSpace = THREE.SRGBColorSpace;
                 t.wrapS = t.wrapT = THREE.RepeatWrapping;
                 t.repeat.set(15 / 2.524, 1);
@@ -447,7 +447,7 @@ const GalleryRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
             {!isWarmup && (
                 <PositionalAudio
                     ref={audioRef}
-                    url="/portfolio-3d/sounds/szummiasta.mp3"
+                    url="./sounds/szummiasta.mp3"
                     distanceModel="exponential"
                     refDistance={AUDIO_SETTINGS.distance}
                     rolloffFactor={AUDIO_SETTINGS.rolloff}
@@ -1164,7 +1164,7 @@ const ProjectCard = memo(forwardRef(({ index, project, clothespinTexture, curren
                         position={[0, 0, 0.01]}
                         fontSize={0.11}
                         color={btnHovered ? "#333333" : "#1c1c1c"}
-                        font="/portfolio-3d/fonts/CabinSketch-Bold.ttf"
+                        font="./fonts/CabinSketch-Bold.ttf"
                         anchorX="center"
                         anchorY="middle"
                         fillOpacity={0} // Start hidden
@@ -1210,7 +1210,7 @@ const ProjectCard = memo(forwardRef(({ index, project, clothespinTexture, curren
                         position={[0, 0.28, 0.01]} // Względem środka detailsGroupRef, wyżej
                         fontSize={0.10}
                         color="#1c1c1c"
-                        font="/portfolio-3d/fonts/CabinSketch-Bold.ttf"
+                        font="./fonts/CabinSketch-Bold.ttf"
                         anchorX="center"
                         anchorY="middle"
                         fillOpacity={0} // Start hidden
@@ -1223,7 +1223,7 @@ const ProjectCard = memo(forwardRef(({ index, project, clothespinTexture, curren
                         position={[0, 0.2, 0.01]} // Poniżej nagłówka
                         fontSize={0.06}
                         color="#333333"
-                        font="/portfolio-3d/fonts/CabinSketch-Bold.ttf"
+                        font="./fonts/CabinSketch-Bold.ttf"
                         anchorX="center"
                         anchorY="top"
                         maxWidth={1.1} // Maksymalna szerokość zanim zacznie łamać linie
@@ -1246,7 +1246,7 @@ const ProjectCard = memo(forwardRef(({ index, project, clothespinTexture, curren
                         position={[0, 0.15, 0.01]}
                         fontSize={0.08}
                         color="#1c1c1c"
-                        font="/portfolio-3d/fonts/CabinSketch-Bold.ttf"
+                        font="./fonts/CabinSketch-Bold.ttf"
                         anchorX="center"
                         anchorY="middle"
                         fillOpacity={0} // Start hidden
@@ -1287,7 +1287,7 @@ const ProjectCard = memo(forwardRef(({ index, project, clothespinTexture, curren
                     position={[0, 0.7, 0]} // Tylko dwa pierwsze parametry [X, Y] mają tutaj znaczenie
                     fontSize={0.20}
                     color="#1c1c1c"
-                    font="/portfolio-3d/fonts/CabinSketch-Bold.ttf"
+                    font="./fonts/CabinSketch-Bold.ttf"
                     anchorX="center"
                     anchorY="middle"
                     fillOpacity={0} // Start hidden
@@ -1297,7 +1297,7 @@ const ProjectCard = memo(forwardRef(({ index, project, clothespinTexture, curren
 
                 <PositionalAudio
                     ref={paperAudioRef}
-                    url="/portfolio-3d/sounds/papersound.mp3"
+                    url="./sounds/papersound.mp3"
                     distanceModel="exponential"
                     rolloffFactor={GALLERY_INTERACTION_AUDIO_SETTINGS.rolloff}
                     refDistance={GALLERY_INTERACTION_AUDIO_SETTINGS.distance}

@@ -132,7 +132,7 @@ const AwardButton = ({ onClick, texture, paintedTexture, width, height, position
                 color="#1a1a1a"
                 anchorX="center"
                 anchorY="middle"
-                font="/portfolio-3d/fonts/CabinSketch-Bold.ttf"
+                font="./fonts/CabinSketch-Bold.ttf"
             >
                 VIEW
             </Text>
@@ -259,7 +259,7 @@ const InfiniteSkyManager = ({ scrollProgressRef }) => {
  */
 const IntroMilestone = ({ z, scrollProgressRef }) => {
     // Load avatar texture
-    const avatarTexture = useLoader(THREE.TextureLoader, '/portfolio-3d/textures/about/awatarnachmurce.webp');
+    const avatarTexture = useLoader(THREE.TextureLoader, './textures/about/awatarnachmurce.webp');
     const { camera, viewport } = useThree();
     const isTouch = isTouchDevice();
 
@@ -350,7 +350,7 @@ const IntroMilestone = ({ z, scrollProgressRef }) => {
                 color="#1a1a1a"
                 anchorX="center"
                 anchorY="middle"
-                font="/portfolio-3d/fonts/RubikScribble-Regular.ttf"
+                font="./fonts/RubikScribble-Regular.ttf"
             >
                 TOMASZ SZMAJDA
             </Text>
@@ -363,7 +363,7 @@ const IntroMilestone = ({ z, scrollProgressRef }) => {
                 color="#4a4a4a"
                 anchorX="center"
                 anchorY="middle"
-                font="/portfolio-3d/fonts/CabinSketch-Regular.ttf"
+                font="./fonts/CabinSketch-Regular.ttf"
             >
                 (ITOM)
             </Text>
@@ -387,7 +387,7 @@ const IntroMilestone = ({ z, scrollProgressRef }) => {
                 color="#555555"
                 anchorX="center"
                 anchorY="middle"
-                font="/portfolio-3d/fonts/CabinSketch-Regular.ttf"
+                font="./fonts/CabinSketch-Regular.ttf"
                 fontStyle="italic"
             >
                 "Crafting digital experiences
@@ -401,7 +401,7 @@ const IntroMilestone = ({ z, scrollProgressRef }) => {
                 color="#555555"
                 anchorX="center"
                 anchorY="middle"
-                font="/portfolio-3d/fonts/CabinSketch-Regular.ttf"
+                font="./fonts/CabinSketch-Regular.ttf"
                 fontStyle="italic"
             >
                 that push creative boundaries"
@@ -419,10 +419,10 @@ const AWARDS_DATA = {
         layout: 'certificate_grid',
         title: 'Featured Projects Collection',
         items: [
-            { label: 'Featured - Awwwards', date: 'May 2025', image: '/portfolio-3d/textures/about/FEATURED.webp', url: 'https://awwwards.com' },
-            { label: 'Featured - CSS Design Awards', date: 'June 2025', image: '/portfolio-3d/textures/about/FEATURED.webp', url: 'https://cssdesignawards.com' },
-            { label: 'Featured - The FWA', date: 'July 2025', image: '/portfolio-3d/textures/about/FEATURED.webp', url: 'https://thefwa.com' },
-            { label: 'Featured - Behance', date: 'August 2025', image: '/portfolio-3d/textures/about/FEATURED.webp', url: 'https://behance.net' },
+            { label: 'Featured - Awwwards', date: 'May 2025', image: './textures/about/FEATURED.webp', url: 'https://awwwards.com' },
+            { label: 'Featured - CSS Design Awards', date: 'June 2025', image: './textures/about/FEATURED.webp', url: 'https://cssdesignawards.com' },
+            { label: 'Featured - The FWA', date: 'July 2025', image: './textures/about/FEATURED.webp', url: 'https://thefwa.com' },
+            { label: 'Featured - Behance', date: 'August 2025', image: './textures/about/FEATURED.webp', url: 'https://behance.net' },
         ],
         platformConfig: {
             label: 'HONOR',
@@ -435,10 +435,10 @@ const AWARDS_DATA = {
         layout: 'certificate_grid',
         title: 'Site of the Day Awards',
         items: [
-            { label: 'SOTD - GSAP', date: 'February 13, 2026', image: '/portfolio-3d/textures/about/SOTDAYYOUNGMULTIGSAP.webp', url: 'https://www.linkedin.com/posts/greensock_site-of-the-day-young-multi-this-immersive-activity-7427567524940017664-zU2n?utm_source=share&utm_medium=member_desktop&rcm=ACoAAE3TV6UBqXoaJXUN5-1s3ij6SQJwTRAcbCM' },
-            { label: 'SOTD - CSS Winner', date: 'January 24, 2026', image: '/portfolio-3d/textures/about/SOTDAYYOUNGMULTICSSWINNER.webp', url: 'https://www.csswinner.com/details/young-multi-official-experience/19045' },
-            { label: 'SOTD - Orpetron', date: 'January 29, 2026', image: '/portfolio-3d/textures/about/SOTDAYYOUNGMULTIORPETRON.webp', url: 'https://orpetron.com/sites/young-multi/' },
-            { label: 'SOTD - Design Nominess', date: 'February 17, 2026', image: '/portfolio-3d/textures/about/SOTDAYYOUNGMULTIDESIGNNOMINESS.webp', url: 'https://www.designnominees.com/sites/young-multi' }
+            { label: 'SOTD - GSAP', date: 'February 13, 2026', image: './textures/about/SOTDAYYOUNGMULTIGSAP.webp', url: 'https://www.linkedin.com/posts/greensock_site-of-the-day-young-multi-this-immersive-activity-7427567524940017664-zU2n?utm_source=share&utm_medium=member_desktop&rcm=ACoAAE3TV6UBqXoaJXUN5-1s3ij6SQJwTRAcbCM' },
+            { label: 'SOTD - CSS Winner', date: 'January 24, 2026', image: './textures/about/SOTDAYYOUNGMULTICSSWINNER.webp', url: 'https://www.csswinner.com/details/young-multi-official-experience/19045' },
+            { label: 'SOTD - Orpetron', date: 'January 29, 2026', image: './textures/about/SOTDAYYOUNGMULTIORPETRON.webp', url: 'https://orpetron.com/sites/young-multi/' },
+            { label: 'SOTD - Design Nominess', date: 'February 17, 2026', image: './textures/about/SOTDAYYOUNGMULTIDESIGNNOMINESS.webp', url: 'https://www.designnominees.com/sites/young-multi' }
         ],
         platformConfig: {
             label: 'AWARD',
@@ -499,14 +499,14 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
     const sotyHideDelayRef = useRef();
 
     // Load textures
-    const sotyTexture = useLoader(THREE.TextureLoader, '/portfolio-3d/textures/about/SOTY.webp');
-    const sotdTexture = useLoader(THREE.TextureLoader, '/portfolio-3d/textures/about/SOTD.webp');
-    const sotmTexture = useLoader(THREE.TextureLoader, '/portfolio-3d/textures/about/SOTM.webp');
-    const sotyPaintedTexture = useLoader(THREE.TextureLoader, isTouch ? '/portfolio-3d/textures/about/SOTY.webp' : '/portfolio-3d/textures/about/SOTY_painted.webp');
-    const sotdPaintedTexture = useLoader(THREE.TextureLoader, isTouch ? '/portfolio-3d/textures/about/SOTD.webp' : '/portfolio-3d/textures/about/SOTD_painted.webp');
-    const sotmPaintedTexture = useLoader(THREE.TextureLoader, isTouch ? '/portfolio-3d/textures/about/SOTM.webp' : '/portfolio-3d/textures/about/SOTM_painted.webp');
-    const buttonTexture = useLoader(THREE.TextureLoader, '/portfolio-3d/textures/about/button.webp');
-    const buttonPaintedTexture = useLoader(THREE.TextureLoader, isTouch ? '/portfolio-3d/textures/about/button.webp' : '/portfolio-3d/textures/about/button_painted.webp');
+    const sotyTexture = useLoader(THREE.TextureLoader, './textures/about/SOTY.webp');
+    const sotdTexture = useLoader(THREE.TextureLoader, './textures/about/SOTD.webp');
+    const sotmTexture = useLoader(THREE.TextureLoader, './textures/about/SOTM.webp');
+    const sotyPaintedTexture = useLoader(THREE.TextureLoader, isTouch ? './textures/about/SOTY.webp' : './textures/about/SOTY_painted.webp');
+    const sotdPaintedTexture = useLoader(THREE.TextureLoader, isTouch ? './textures/about/SOTD.webp' : './textures/about/SOTD_painted.webp');
+    const sotmPaintedTexture = useLoader(THREE.TextureLoader, isTouch ? './textures/about/SOTM.webp' : './textures/about/SOTM_painted.webp');
+    const buttonTexture = useLoader(THREE.TextureLoader, './textures/about/button.webp');
+    const buttonPaintedTexture = useLoader(THREE.TextureLoader, isTouch ? './textures/about/button.webp' : './textures/about/button_painted.webp');
 
     // Color space fix
     sotyTexture.colorSpace = THREE.SRGBColorSpace;
@@ -622,7 +622,7 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                 color="#1a1a1a"
                 anchorX="center"
                 anchorY="middle"
-                font="/portfolio-3d/fonts/RubikScribble-Regular.ttf"
+                font="./fonts/RubikScribble-Regular.ttf"
             >
                 AWARDS
             </Text>
@@ -671,7 +671,7 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                     color="#1a1a1a"
                     anchorX="center"
                     anchorY="middle"
-                    font="/portfolio-3d/fonts/CabinSketch-Bold.ttf"
+                    font="./fonts/CabinSketch-Bold.ttf"
                 >
                     SOTD
                 </Text>
@@ -682,7 +682,7 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                     color="#1a1a1a"
                     anchorX="center"
                     anchorY="middle"
-                    font="/portfolio-3d/fonts/CabinSketch-Bold.ttf"
+                    font="./fonts/CabinSketch-Bold.ttf"
                 >
                     {awardsData.sotd.items.length}
                 </Text>
@@ -732,7 +732,7 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                     color="#1a1a1a"
                     anchorX="center"
                     anchorY="middle"
-                    font="/portfolio-3d/fonts/CabinSketch-Bold.ttf"
+                    font="./fonts/CabinSketch-Bold.ttf"
                 >
                     SOTM
                 </Text>
@@ -743,7 +743,7 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                     color="#1a1a1a"
                     anchorX="center"
                     anchorY="middle"
-                    font="/portfolio-3d/fonts/CabinSketch-Bold.ttf"
+                    font="./fonts/CabinSketch-Bold.ttf"
                 >
                     {awardsData.sotm.items.length}
                 </Text>
@@ -792,7 +792,7 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                     color="#1a1a1a"
                     anchorX="center"
                     anchorY="middle"
-                    font="/portfolio-3d/fonts/CabinSketch-Bold.ttf"
+                    font="./fonts/CabinSketch-Bold.ttf"
                 >
                     OTHER
                 </Text>
@@ -803,7 +803,7 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                     color="#1a1a1a"
                     anchorX="center"
                     anchorY="middle"
-                    font="/portfolio-3d/fonts/CabinSketch-Bold.ttf"
+                    font="./fonts/CabinSketch-Bold.ttf"
                 >
                     {awardsData.other.items.length}
                 </Text>
@@ -824,8 +824,8 @@ const JourneyMilestone = ({ z, scrollProgressRef }) => {
     const freelanceRef = useRef();
 
     // Load textures
-    const uoTexture = useLoader(THREE.TextureLoader, '/portfolio-3d/textures/about/uowyspa.webp');
-    const freelanceTexture = useLoader(THREE.TextureLoader, '/portfolio-3d/textures/about/freelancewyspa.webp');
+    const uoTexture = useLoader(THREE.TextureLoader, './textures/about/uowyspa.webp');
+    const freelanceTexture = useLoader(THREE.TextureLoader, './textures/about/freelancewyspa.webp');
 
     // Texture settings
     uoTexture.colorSpace = THREE.SRGBColorSpace;
@@ -901,7 +901,7 @@ const JourneyMilestone = ({ z, scrollProgressRef }) => {
                 color="#1a1a1a"
                 anchorX="center"
                 anchorY="middle"
-                font="/portfolio-3d/fonts/RubikScribble-Regular.ttf"
+                font="./fonts/RubikScribble-Regular.ttf"
             >
                 JOURNEY
             </Text>
@@ -913,7 +913,7 @@ const JourneyMilestone = ({ z, scrollProgressRef }) => {
                 color="#555555"
                 anchorX="center"
                 anchorY="middle"
-                font="/portfolio-3d/fonts/CabinSketch-Regular.ttf"
+                font="./fonts/CabinSketch-Regular.ttf"
             >
                 My path so far...
             </Text>
@@ -935,7 +935,7 @@ const JourneyMilestone = ({ z, scrollProgressRef }) => {
                     color="#1a1a1a"
                     anchorX="center"
                     anchorY="middle"
-                    font="/portfolio-3d/fonts/CabinSketch-Bold.ttf"
+                    font="./fonts/CabinSketch-Bold.ttf"
                 >
                     2025-NOW
                 </Text>
@@ -958,7 +958,7 @@ const JourneyMilestone = ({ z, scrollProgressRef }) => {
                     color="#1a1a1a"
                     anchorX="center"
                     anchorY="middle"
-                    font="/portfolio-3d/fonts/CabinSketch-Bold.ttf"
+                    font="./fonts/CabinSketch-Bold.ttf"
                 >
                     2023-NOW
                 </Text>
@@ -976,20 +976,20 @@ const JourneyMilestone = ({ z, scrollProgressRef }) => {
 // === EDYTUJ WYSOKOŚĆ TUTAJ (zmień wartość 'y' dla każdego balona) ===
 const BALLOON_CONFIG = [
     // Large balloons (main skills) - front and center
-    { texture: '/portfolio-3d/textures/about/reactduzybalon.webp', paintedTexture: '/portfolio-3d/textures/about/reactduzybalon_painted.webp', label: 'React', size: 'large', x: -2.5, y: 2, z: 0.3, phase: 0 },
-    { texture: '/portfolio-3d/textures/about/threejsduzybalon.webp', paintedTexture: '/portfolio-3d/textures/about/threejsduzybalon_painted.webp', label: 'Three.js', size: 'large', x: 2.5, y: 2.5, z: 0.2, phase: 1.5 },
-    { texture: '/portfolio-3d/textures/about/GSAPduzybalon.webp', paintedTexture: '/portfolio-3d/textures/about/GSAPduzybalon_painted.webp', label: 'GSAP', size: 'large', x: 0, y: 3, z: 0.5, phase: 3 },
+    { texture: './textures/about/reactduzybalon.webp', paintedTexture: './textures/about/reactduzybalon_painted.webp', label: 'React', size: 'large', x: -2.5, y: 2, z: 0.3, phase: 0 },
+    { texture: './textures/about/threejsduzybalon.webp', paintedTexture: './textures/about/threejsduzybalon_painted.webp', label: 'Three.js', size: 'large', x: 2.5, y: 2.5, z: 0.2, phase: 1.5 },
+    { texture: './textures/about/GSAPduzybalon.webp', paintedTexture: './textures/about/GSAPduzybalon_painted.webp', label: 'GSAP', size: 'large', x: 0, y: 3, z: 0.5, phase: 3 },
 
     // Medium balloons - scattered around
-    { texture: '/portfolio-3d/textures/about/JSSREDNIBALON.webp', paintedTexture: '/portfolio-3d/textures/about/JSSREDNIBALON_painted.webp', label: 'JavaScript', size: 'medium', x: -4, y: 1, z: -0.3, phase: 0.8 },
-    { texture: '/portfolio-3d/textures/about/csssrednibalon.webp', paintedTexture: '/portfolio-3d/textures/about/csssrednibalon_painted.webp', label: 'CSS', size: 'medium', x: 4, y: 1.5, z: -0.2, phase: 2.2 },
-    { texture: '/portfolio-3d/textures/about/nextjssrednibalon.webp', paintedTexture: '/portfolio-3d/textures/about/nextjssrednibalon_painted.webp', label: 'Next.js', size: 'medium', x: 0, y: 0.5, z: -0.4, phase: 4 },
+    { texture: './textures/about/JSSREDNIBALON.webp', paintedTexture: './textures/about/JSSREDNIBALON_painted.webp', label: 'JavaScript', size: 'medium', x: -4, y: 1, z: -0.3, phase: 0.8 },
+    { texture: './textures/about/csssrednibalon.webp', paintedTexture: './textures/about/csssrednibalon_painted.webp', label: 'CSS', size: 'medium', x: 4, y: 1.5, z: -0.2, phase: 2.2 },
+    { texture: './textures/about/nextjssrednibalon.webp', paintedTexture: './textures/about/nextjssrednibalon_painted.webp', label: 'Next.js', size: 'medium', x: 0, y: 0.5, z: -0.4, phase: 4 },
 
     // Small balloons - background accents
-    { texture: '/portfolio-3d/textures/about/htmlmalybalon.webp', paintedTexture: '/portfolio-3d/textures/about/htmlmalybalon_painted.webp', label: 'HTML', size: 'small', x: -5.5, y: 2.5, z: -0.8, phase: 1.2 },
-    { texture: '/portfolio-3d/textures/about/gitmalybalon.webp', paintedTexture: '/portfolio-3d/textures/about/gitmalybalon_painted.webp', label: 'Git', size: 'small', x: 5.5, y: 3, z: -0.7, phase: 2.8 },
-    { texture: '/portfolio-3d/textures/about/figmamalybalon.webp', paintedTexture: '/portfolio-3d/textures/about/figmamalybalon_painted.webp', label: 'Figma', size: 'small', x: -3, y: 4.5, z: -0.5, phase: 3.5 },
-    { texture: '/portfolio-3d/textures/about/firebasemalybalon.webp', paintedTexture: '/portfolio-3d/textures/about/firebasemalybalon_painted.webp', label: 'Firebase', size: 'small', x: 3.5, y: 4, z: -0.6, phase: 4.5 },
+    { texture: './textures/about/htmlmalybalon.webp', paintedTexture: './textures/about/htmlmalybalon_painted.webp', label: 'HTML', size: 'small', x: -5.5, y: 2.5, z: -0.8, phase: 1.2 },
+    { texture: './textures/about/gitmalybalon.webp', paintedTexture: './textures/about/gitmalybalon_painted.webp', label: 'Git', size: 'small', x: 5.5, y: 3, z: -0.7, phase: 2.8 },
+    { texture: './textures/about/figmamalybalon.webp', paintedTexture: './textures/about/figmamalybalon_painted.webp', label: 'Figma', size: 'small', x: -3, y: 4.5, z: -0.5, phase: 3.5 },
+    { texture: './textures/about/firebasemalybalon.webp', paintedTexture: './textures/about/firebasemalybalon_painted.webp', label: 'Firebase', size: 'small', x: 3.5, y: 4, z: -0.6, phase: 4.5 },
 ];
 
 // Size multipliers for balloon categories
@@ -1308,7 +1308,7 @@ const SkillBalloon = ({ config, revealFactorRef, spreadFactorRef, timeRef }) => 
                         color="#1a1a1a"
                         anchorX="center"
                         anchorY="middle"
-                        font="/portfolio-3d/fonts/RubikScribble-Regular.ttf"
+                        font="./fonts/RubikScribble-Regular.ttf"
                         fillOpacity={0}
                         outlineWidth={0.02}
                         outlineColor="#fff"
@@ -1320,7 +1320,7 @@ const SkillBalloon = ({ config, revealFactorRef, spreadFactorRef, timeRef }) => 
 
                 <PositionalAudio
                     ref={balloonAudioRef}
-                    url="/portfolio-3d/sounds/baloonpoop.mp3"
+                    url="./sounds/baloonpoop.mp3"
                     distanceModel="exponential"
                     rolloffFactor={BALLOON_AUDIO_SETTINGS.rolloff}
                     refDistance={BALLOON_AUDIO_SETTINGS.distance}
@@ -1397,7 +1397,7 @@ const SkillsMilestone = ({ z, scrollProgressRef }) => {
                 color="#1a1a1a"
                 anchorX="center"
                 anchorY="middle"
-                font="/portfolio-3d/fonts/RubikScribble-Regular.ttf"
+                font="./fonts/RubikScribble-Regular.ttf"
             >
                 SKILLS
             </Text>
@@ -1409,7 +1409,7 @@ const SkillsMilestone = ({ z, scrollProgressRef }) => {
                 color="#555555"
                 anchorX="center"
                 anchorY="middle"
-                font="/portfolio-3d/fonts/CabinSketch-Regular.ttf"
+                font="./fonts/CabinSketch-Regular.ttf"
             >
                 Technologies I love working with
             </Text>

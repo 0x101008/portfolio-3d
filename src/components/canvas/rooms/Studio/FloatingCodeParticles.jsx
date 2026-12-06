@@ -206,7 +206,7 @@ const FloatingCodeParticles = ({ towerRotationRef, fallOffsetRef }) => {
                     anchorX="center"
                     anchorY="middle"
                     fillOpacity={particle.opacity}
-                    font="/portfolio-3d/fonts/CabinSketch-Bold.ttf"
+                    font="./fonts/CabinSketch-Bold.ttf"
                 >
                     {particle.symbol.text}
                 </Text>

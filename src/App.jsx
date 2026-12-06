@@ -92,7 +92,7 @@ const GlobalAudioEnabler = () => {
 // Scene background using corridor wall texture (static, no animation)
 const PaperSceneBackground = () => {
   const { scene } = useThree();
-  const texture = useTexture('/portfolio-3d/textures/paper-texture.webp');
+  const texture = useTexture('./textures/paper-texture.webp');
 
   useEffect(() => {
     texture.colorSpace = THREE.SRGBColorSpace;

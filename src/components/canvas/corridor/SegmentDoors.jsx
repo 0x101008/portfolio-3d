@@ -41,19 +41,19 @@ const SegmentDoors = ({
 
     // Load textures
     // Note: User provided specific filenames in corridor/doors/
-    const frameTexture = useTexture('/portfolio-3d/textures/corridor/doors/frame_sketch.webp');
-    const doorLeftTexture = useTexture('/portfolio-3d/textures/corridor/doors/doorrleft.webp');
-    const doorRightTexture = useTexture('/portfolio-3d/textures/corridor/doors/dorright.webp');
-    const handleLeftTexture = useTexture('/portfolio-3d/textures/corridor/doors/handle_left_sketch.webp');
-    const handleRightTexture = useTexture('/portfolio-3d/textures/corridor/doors/handle_right_sketch.webp');
-    const doorBackTexture = useTexture('/portfolio-3d/textures/corridor/doors/door_back.webp');
-    const edgeTexture = useTexture('/portfolio-3d/textures/corridor/doors/pien.webp');
-    const wallTexture = useTexture('/portfolio-3d/textures/corridor/wall_texture.webp');
+    const frameTexture = useTexture('./textures/corridor/doors/frame_sketch.webp');
+    const doorLeftTexture = useTexture('./textures/corridor/doors/doorrleft.webp');
+    const doorRightTexture = useTexture('./textures/corridor/doors/dorright.webp');
+    const handleLeftTexture = useTexture('./textures/corridor/doors/handle_left_sketch.webp');
+    const handleRightTexture = useTexture('./textures/corridor/doors/handle_right_sketch.webp');
+    const doorBackTexture = useTexture('./textures/corridor/doors/door_back.webp');
+    const edgeTexture = useTexture('./textures/corridor/doors/pien.webp');
+    const wallTexture = useTexture('./textures/corridor/wall_texture.webp');
 
     wallTexture.wrapS = wallTexture.wrapT = THREE.RepeatWrapping;
 
     // Baseboard texture (1582x94 px)
-    const baseboardTexSrc = useTexture('/portfolio-3d/textures/corridor/texturadoprogow.webp');
+    const baseboardTexSrc = useTexture('./textures/corridor/texturadoprogow.webp');
     const NATURAL_TILE_W = (1582 / 94) * 0.15; // ~2.524 units per natural tile
 
     // --- Dimensions from EntranceDoors ---
@@ -149,9 +149,9 @@ const SegmentDoors = ({
     });
 
     // Wall Decorations
-    const whileTrueTexture = useTexture('/portfolio-3d/textures/corridor/decorations/while_true_loop.webp');
-    const coffeeTexture = useTexture('/portfolio-3d/textures/corridor/decorations/coffee_debug.webp');
-    const ideaTexture = useTexture('/portfolio-3d/textures/corridor/decorations/idea_process.webp');
+    const whileTrueTexture = useTexture('./textures/corridor/decorations/while_true_loop.webp');
+    const coffeeTexture = useTexture('./textures/corridor/decorations/coffee_debug.webp');
+    const ideaTexture = useTexture('./textures/corridor/decorations/idea_process.webp');
 
     return (
         <group position={[position[0], 0, position[2]]}>
@@ -396,7 +396,7 @@ const SegmentDoors = ({
             {/* SPATIAL AUDIO NODES */}
             <PositionalAudio
                 ref={openAudioRef}
-                url="/portfolio-3d/sounds/otwarciedrzwi.mp3"
+                url="./sounds/otwarciedrzwi.mp3"
                 distanceModel="exponential"
                 rolloffFactor={SEGMENT_DOOR_AUDIO_SETTINGS.rolloff}
                 refDistance={SEGMENT_DOOR_AUDIO_SETTINGS.distance}
@@ -404,7 +404,7 @@ const SegmentDoors = ({
             />
             <PositionalAudio
                 ref={closeAudioRef}
-                url="/portfolio-3d/sounds/zamknieciedrzwi.mp3"
+                url="./sounds/zamknieciedrzwi.mp3"
                 distanceModel="exponential"
                 rolloffFactor={SEGMENT_DOOR_AUDIO_SETTINGS.rolloff}
                 refDistance={SEGMENT_DOOR_AUDIO_SETTINGS.distance}

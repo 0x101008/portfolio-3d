@@ -112,13 +112,13 @@ const ContactRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
     }, [isExiting, isTeleporting, hidePopup]);
 
     // Load Sea Texture
-    const seaTexture = useTexture("/portfolio-3d/textures/contact/faletopdown.webp");
+    const seaTexture = useTexture("./textures/contact/faletopdown.webp");
     // Load Molo Texture
-    const moloTexture = useTexture("/portfolio-3d/textures/contact/molo.webp");
+    const moloTexture = useTexture("./textures/contact/molo.webp");
     // Load Latarnia Texture
-    const latarniaTexture = useTexture("/portfolio-3d/textures/contact/latarnia.webp");
+    const latarniaTexture = useTexture("./textures/contact/latarnia.webp");
     // Load Statek Texture
-    const statekTexture = useTexture("/portfolio-3d/textures/contact/statek.webp");
+    const statekTexture = useTexture("./textures/contact/statek.webp");
 
 
     // Configure texture repeating (1:1 scale)
@@ -361,7 +361,7 @@ const ContactRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
             {!isWarmup && (
                 <PositionalAudio
                     ref={audioRef}
-                    url="/portfolio-3d/sounds/szummorza.mp3"
+                    url="./sounds/szummorza.mp3"
                     distanceModel="exponential"
                     refDistance={AUDIO_SETTINGS.distance}
                     rolloffFactor={AUDIO_SETTINGS.rolloff}
@@ -402,7 +402,7 @@ const ContactRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
             <SocialBarrel
                 position={isMobile ? [-1.2, 0.5, -10] : [-3, 0.5, -10]}
                 rotation={[0, 0.2, 0]}
-                texturePath="/portfolio-3d/textures/contact/beczka.webp"
+                texturePath="./textures/contact/beczka.webp"
                 label="LINKEDIN"
                 onClick={() => window.open('https://0x101008.github.io/portfolio-3d/', '_blank')}
                 paintOnBeforeCompile={onBeforeCompile}
@@ -412,7 +412,7 @@ const ContactRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
             <SocialBarrel
                 position={isMobile ? [-1.5, -0.3, -7] : [-5, -0.3, -8]}
                 rotation={[0, 0.3, 0]}
-                texturePath="/portfolio-3d/textures/contact/beczka.webp"
+                texturePath="./textures/contact/beczka.webp"
                 label="GITHUB"
                 onClick={() => window.open('https://github.com/0x101008', '_blank')}
                 paintOnBeforeCompile={onBeforeCompile}
@@ -422,7 +422,7 @@ const ContactRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
             <SocialBarrel
                 position={isMobile ? [1.2, 0.5, -10] : [3, 0.5, -10]}
                 rotation={[0, -0.2, 0]}
-                texturePath="/portfolio-3d/textures/contact/beczka.webp"
+                texturePath="./textures/contact/beczka.webp"
                 label="FACEBOOK"
                 onClick={() => window.open('https://0x101008.github.io/multiverse/', '_blank')}
                 paintOnBeforeCompile={onBeforeCompile}
@@ -432,7 +432,7 @@ const ContactRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
             <SocialBarrel
                 position={isMobile ? [1.5, -0.3, -7] : [5, -0.3, -8]}
                 rotation={[0, -0.3, 0]}
-                texturePath="/portfolio-3d/textures/contact/beczka.webp"
+                texturePath="./textures/contact/beczka.webp"
                 label="INSTAGRAM"
                 onClick={() => window.open('https://home.foxora.cn:25508/', '_blank')}
                 paintOnBeforeCompile={onBeforeCompile}
@@ -442,7 +442,7 @@ const ContactRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
             <SocialBarrel
                 position={isMobile ? [0, -0.7, -6] : [0, -0.7, -7]}
                 rotation={[0, 0, 0]}
-                texturePath="/portfolio-3d/textures/contact/beczka.webp"
+                texturePath="./textures/contact/beczka.webp"
                 label="MESSAGE"
                 onClick={handleMailSelect}
                 paintOnBeforeCompile={onBeforeCompile}
