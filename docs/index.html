@@ -52,42 +52,58 @@
   </noscript>
   <div id="root"></div>
   <!-- 兜底：3D 起不来时至少给人看得懂的提示，而不是一片白 -->
-  <div id="boot-fallback" style="display:none;position:fixed;inset:0;z-index:9999;background:#fafafa;color:#1a1a1a;font:16px/1.8 ui-sans-serif,system-ui;padding:12vh 8vw">
-    <h1 style="font:600 24px/1.4 ui-sans-serif,system-ui;margin:0 0 12px">3D 场景没能启动</h1>
-    <p style="margin:0 0 8px">你的浏览器可能没开 WebGL，或者主程序没加载成功。</p>
-    <p style="margin:0 0 8px">项目都在这里：<a href="https://github.com/0x101008" style="color:#1a1a1a">github.com/0x101008</a></p>
-    <p style="margin:0;color:#777">按 F12 打开控制台，把第一条红色报错发我，我就能定位。</p>
+  <div id="boot-screen">
+    <div class="boot-inner">
+      <div class="boot-kicker">0x101008 · 手绘三维作品集</div>
+      <h1 class="boot-title">一条手绘的走廊</h1>
+      <p class="boot-sub">四扇门通向：关于我 / 做过的项目 / 正在做的事 / 联系<br />3D 场景正在载入（这条线路拉 GitHub Pages 较慢，通常 20–50 秒）</p>
+      <ul class="boot-links">
+        <li><a href="https://github.com/0x101008/multiverse">Multiverse · 多元宇宙</a></li>
+        <li><a href="https://github.com/0x101008/she-life">She Life · 她没有完整的一生</a></li>
+        <li><a href="https://github.com/0x101008/sticker">Sticker · 时光信笺</a></li>
+        <li><a href="https://github.com/0x101008/portfolio-3d">GitHub 仓库 / 源码</a></li>
+      </ul>
+      <div class="boot-hint" id="boot-hint">正在载入 3D 走廊…</div>
+    </div>
   </div>
+  <style>
+    #boot-screen{position:fixed;inset:0;z-index:9998;background:#fafafa;color:#1a1a1a;
+      font:16px/1.8 ui-sans-serif,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+      display:flex;align-items:center;justify-content:center;padding:6vw;
+      transition:opacity .5s ease}
+    #boot-screen.gone{opacity:0;pointer-events:none}
+    .boot-inner{max-width:38rem}
+    .boot-kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#8a8a8a;margin-bottom:14px}
+    .boot-title{font-size:clamp(28px,5vw,44px);line-height:1.25;margin:0 0 14px;font-weight:600}
+    .boot-sub{margin:0 0 22px;color:#555}
+    .boot-links{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px}
+    .boot-links a{color:#1a1a1a;text-decoration:none;border-bottom:1px solid #d8d3c9;padding-bottom:2px}
+    .boot-links a:hover{border-bottom-color:#1a1a1a}
+    .boot-hint{font-size:13px;color:#8a8a8a}
+  </style>
   <script>
     (function () {
-      var shown = false;
-      function fail(why) {
-        if (shown) return; shown = true;
-        var el = document.getElementById('boot-fallback');
-        if (el) { el.style.display = 'block'; var p = el.querySelector('p'); if (p && why) p.textContent = '原因：' + why; }
-      }
-      // 主包加载失败
-      window.addEventListener('error', function (e) {
-        if (e && e.target && e.target.tagName === 'SCRIPT') fail('主程序 script 加载失败（' + (e.target.src || '') + '）');
-      }, true);
-      // 20 秒还没有 canvas：先给提示（不清屏），一旦画布出现就自动撤掉
-      var timer = setTimeout(function () {
-        if (!document.querySelector('canvas')) {
-          var el = document.getElementById('boot-fallback');
-          if (el) { el.style.display = 'block';
-            el.innerHTML = '<h1 style="font:600 22px/1.5 ui-sans-serif,system-ui;margin:0 0 10px">还在加载，请再等一会</h1>'
-              + '<p style="margin:0 0 8px">这条线路拉 GitHub Pages 很慢（我实测主包要 40 秒以上），不是页面坏了。</p>'
-              + '<p style="margin:0;color:#777">项目在 <a href="https://github.com/0x101008" style="color:#1a1a1a">github.com/0x101008</a>；想秒开我可以给你放一份镜像。</p>';
-          }
-        }
-      }, 20000);
+      var screen = document.getElementById('boot-screen');
+      var hint = document.getElementById('boot-hint');
+      var t0 = Date.now();
       var watch = setInterval(function () {
-        if (document.querySelector('canvas')) {
-          var el = document.getElementById('boot-fallback');
-          if (el) el.style.display = 'none';
-          clearTimeout(timer); clearInterval(watch);
+        var canvas = document.querySelector('canvas');
+        if (canvas) {
+          clearInterval(watch);
+          screen.classList.add('gone');
+          setTimeout(function () { screen.style.display = 'none'; }, 600);
+          return;
         }
-      }, 500);
+        var s = Math.round((Date.now() - t0) / 1000);
+        hint.textContent = '正在载入 3D 走廊… 已等 ' + s + ' 秒'
+          + (s > 20 ? '（这条线路拉 GitHub Pages 很慢，不是页面坏了）' : '');
+      }, 1000);
+      // 主程序加载失败时给出明确提示
+      window.addEventListener('error', function (e) {
+        if (e && e.target && e.target.tagName === 'SCRIPT') {
+          hint.textContent = '主程序加载失败：' + (e.target.src || '') + '（按 F12 看控制台）';
+        }
+      }, true);
     })();
   </script>
 </body>
