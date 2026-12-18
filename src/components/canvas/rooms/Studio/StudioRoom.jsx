@@ -633,37 +633,58 @@ const MonitorBlock = memo(({ item, meshRef, isSelected, onMonitorClick, disabled
                 './textures/studio/phone_front_painted.webp'
     ));
 
-    // Load dynamic front texture
-    const frontTex = useLoader(TextureLoader, frontTextureUrl);
-    const frontPaintedTex = useLoader(TextureLoader, paintedFrontTextureUrl);
-
-    // Load Monitor textures (Blog) - shell + painted
-    const monitorBack = useLoader(TextureLoader, './textures/studio/monitor_back.webp');
-    const monitorTop = useLoader(TextureLoader, './textures/studio/monitor_top.webp');
-    const monitorBottom = useLoader(TextureLoader, './textures/studio/monitor_bottom.webp');
-    const monitorLeft = useLoader(TextureLoader, './textures/studio/monitor_left.webp');
-    const monitorRight = useLoader(TextureLoader, './textures/studio/monitor_right.webp');
-    const monitorBackPainted = useLoader(TextureLoader, isTouch ? dummyTex : './textures/studio/monitor_back_painted.webp');
-    const monitorTopPainted = useLoader(TextureLoader, isTouch ? dummyTex : './textures/studio/monitor_top_painted.webp');
-    const monitorBottomPainted = useLoader(TextureLoader, isTouch ? dummyTex : './textures/studio/monitor_bottom_painted.webp');
-    const monitorLeftPainted = useLoader(TextureLoader, isTouch ? dummyTex : './textures/studio/monitor_left_painted.webp');
-    const monitorRightPainted = useLoader(TextureLoader, isTouch ? dummyTex : './textures/studio/monitor_right_painted.webp');
-
-    // Load TV textures (YouTube) - shell + painted
-    const tvBack = useLoader(TextureLoader, './textures/studio/tv_back.webp');
-    const tvTop = useLoader(TextureLoader, './textures/studio/tv_top.webp');
-    const tvBottom = useLoader(TextureLoader, './textures/studio/tv_bottom.webp');
-    const tvSide = useLoader(TextureLoader, './textures/studio/tv_side.webp');
-    const tvBackPainted = useLoader(TextureLoader, isTouch ? dummyTex : './textures/studio/tv_back_painted.webp');
-    const tvTopPainted = useLoader(TextureLoader, isTouch ? dummyTex : './textures/studio/tv_top_painted.webp');
-    const tvBottomPainted = useLoader(TextureLoader, isTouch ? dummyTex : './textures/studio/tv_bottom_painted.webp');
-    const tvSidePainted = useLoader(TextureLoader, isTouch ? dummyTex : './textures/studio/tv_side_painted.webp');
-
-    // Load Phone textures (TikTok) - shell + painted
-    const phoneBack = useLoader(TextureLoader, './textures/studio/phone_back.webp');
-    const phoneSide = useLoader(TextureLoader, './textures/studio/phone_side.webp');
-    const phoneBackPainted = useLoader(TextureLoader, isTouch ? dummyTex : './textures/studio/phone_back_painted.webp');
-    const phoneSidePainted = useLoader(TextureLoader, isTouch ? dummyTex : './textures/studio/phone_side_painted.webp');
+    // Independent useLoader calls suspend in sequence. Start the shared shell and face requests together.
+    const [
+        frontTex,
+        frontPaintedTex,
+        monitorBack,
+        monitorTop,
+        monitorBottom,
+        monitorLeft,
+        monitorRight,
+        monitorBackPainted,
+        monitorTopPainted,
+        monitorBottomPainted,
+        monitorLeftPainted,
+        monitorRightPainted,
+        tvBack,
+        tvTop,
+        tvBottom,
+        tvSide,
+        tvBackPainted,
+        tvTopPainted,
+        tvBottomPainted,
+        tvSidePainted,
+        phoneBack,
+        phoneSide,
+        phoneBackPainted,
+        phoneSidePainted,
+    ] = useLoader(TextureLoader, [
+        frontTextureUrl,
+        paintedFrontTextureUrl,
+        './textures/studio/monitor_back.webp',
+        './textures/studio/monitor_top.webp',
+        './textures/studio/monitor_bottom.webp',
+        './textures/studio/monitor_left.webp',
+        './textures/studio/monitor_right.webp',
+        isTouch ? dummyTex : './textures/studio/monitor_back_painted.webp',
+        isTouch ? dummyTex : './textures/studio/monitor_top_painted.webp',
+        isTouch ? dummyTex : './textures/studio/monitor_bottom_painted.webp',
+        isTouch ? dummyTex : './textures/studio/monitor_left_painted.webp',
+        isTouch ? dummyTex : './textures/studio/monitor_right_painted.webp',
+        './textures/studio/tv_back.webp',
+        './textures/studio/tv_top.webp',
+        './textures/studio/tv_bottom.webp',
+        './textures/studio/tv_side.webp',
+        isTouch ? dummyTex : './textures/studio/tv_back_painted.webp',
+        isTouch ? dummyTex : './textures/studio/tv_top_painted.webp',
+        isTouch ? dummyTex : './textures/studio/tv_bottom_painted.webp',
+        isTouch ? dummyTex : './textures/studio/tv_side_painted.webp',
+        './textures/studio/phone_back.webp',
+        './textures/studio/phone_side.webp',
+        isTouch ? dummyTex : './textures/studio/phone_back_painted.webp',
+        isTouch ? dummyTex : './textures/studio/phone_side_painted.webp',
+    ]);
 
     // Build texture config for current device type
     // Each entry: { sketch, painted } — if painted is null, that face won't have reveal
